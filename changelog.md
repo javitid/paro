@@ -51,6 +51,7 @@ Registro cronológico de cambios realizados en el proyecto Paro.
 - Eliminada la lupa de búsqueda del header, que no aportaba funcionalidad útil.
 - Añadida la página de parados en valor absoluto por sexo.
 - El botón de mostrar/ocultar menú ya no se comprime ni desaparece en móvil con títulos largos (el título se recorta con puntos suspensivos).
+- Las traducciones se revalidan con el servidor en cada carga, para que una versión antigua en caché no muestre claves sin traducir tras un despliegue.
 - Añadida la sección de paro registrado por localidad con datos del SEPE (selector de provincia, top 10, listado filtrable y detalle por sexo, edad y sector) y el script `scripts/update-sepe-data.mjs`. Presupuesto inicial del bundle ampliado a 1,2 MB.
 - Los datos del SEPE se actualizan a diario en el workflow de despliegue (cron) y desde un botón con confirmación visible solo en la página de localidades.
 - Añadida la página de paro por provincia con mapa SVG interactivo y ranking enlazado, con selector de tasa de paro o número de parados.

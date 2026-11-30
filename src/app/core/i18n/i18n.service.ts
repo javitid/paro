@@ -16,7 +16,7 @@ export class I18nService {
 
   async setLanguage(language: AppLanguage): Promise<void> {
     const url = new URL(`assets/i18n/${language}.json`, document.baseURI).toString();
-    const response = await fetch(url);
+    const response = await fetch(url, { cache: 'no-cache' });
     if (!response.ok) {
       throw new Error(`Unable to load translations for ${language}`);
     }
