@@ -1,0 +1,43 @@
+<div class="ine-analysis">
+  <mat-card class="panel" appearance="outlined">
+    <div class="panel-heading">
+      <div>
+      </div>
+      @if (latestLabel()) {
+        <span class="period">{{ i18n.translate('dashboard.lastPeriod') }} · {{ latestLabel() }}</span>
+      }
+    </div>
+
+    @if (chartType === 'line') {
+      <div class="period-selector" aria-label="Periodo temporal">
+        <button type="button" [class.selected]="periodLimit() === 4" (click)="setPeriod(4)">{{ i18n.translate('period.oneYear') }}</button>
+        <button type="button" [class.selected]="periodLimit() === 12" (click)="setPeriod(12)">{{ i18n.translate('period.threeYears') }}</button>
+        <button type="button" [class.selected]="periodLimit() === 20" (click)="setPeriod(20)">{{ i18n.translate('period.fiveYears') }}</button>
+        <button type="button" [class.selected]="periodLimit() === 40" (click)="setPeriod(40)">{{ i18n.translate('period.complete') }}</button>
+      </div>
+    }
+
+    <div class="chart-area">
+      @if (loading()) {
+        <div class="chart-state">
+          <mat-spinner diameter="34"></mat-spinner>
+          <span>{{ i18n.translate('dashboard.loading') }}</span>
+        </div>
+      } @else if (error()) {
+        <div class="chart-state">{{ i18n.translate('dashboard.error') }}</div>
+      } @else {
+        <canvas
+          baseChart
+          [type]="chartType"
+          [data]="chartData"
+          [options]="chartOptions"
+        ></canvas>
+      }
+    </div>
+
+    <div class="chart-source">
+      <span>{{ i18n.translate('dashboard.source') }}:</span>
+      <strong>{{ i18n.translate('dashboard.sourceName') }}</strong>
+    </div>
+  </mat-card>
+</div>

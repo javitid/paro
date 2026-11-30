@@ -1,0 +1,80 @@
+{
+  "menu": {
+    "dashboard": "Dashboard",
+    "activity": "Activity rate",
+    "reports": "Employment rate",
+    "settings": "Unemployment rate"
+    ,
+    "gender": "Gender comparison",
+    "age": "Age comparison",
+    "employmentCount": "Employed",
+    "sectors": "Employment by sector"
+  },
+  "header": {
+    "search": "Search",
+    "notifications": "Notifications",
+    "adminMenu": "Open administrator menu",
+    "admin": "Admin",
+    "account": "My account",
+    "settings": "Settings",
+    "language": "Language",
+    "spanish": "Spanish",
+    "english": "English"
+  },
+  "dashboard": {
+    "summary": "GENERAL SUMMARY",
+    "title": "Dashboard",
+    "newAction": "New action",
+    "activeUsers": "Active users",
+    "monthlyIncome": "Monthly income",
+    "averageTime": "Average time",
+    "completedTasks": "Completed tasks",
+    "unemployment": "Unemployment rate",
+    "activityRate": "Activity rate",
+    "employmentRate": "Employment rate",
+    "womenUnemployment": "Women's unemployment",
+    "unemploymentEyebrow": "INE DATA",
+    "unemploymentTitle": "Quarterly unemployment rate",
+    "lastPeriod": "Latest period",
+    "source": "Source",
+    "sourceName": "INE - Labour Force Survey",
+    "loading": "Loading INE data...",
+    "error": "INE data could not be loaded.",
+    "retry": "Retry"
+    ,
+    "under25Unemployment": "Under-25 unemployment",
+    "comparisonEyebrow": "EVOLUTION",
+    "comparisonTitle": "Activity, employment and unemployment",
+    "genderEyebrow": "SEX",
+    "genderTitle": "Unemployment rate by sex"
+  },
+  "placeholder": {
+    "eyebrow": "NEW SECTION",
+    "soon": "Coming soon",
+    "activityDescription": "View the national activity rate published by INE.",
+    "reportsDescription": "View the national employment rate published by INE.",
+    "settingsDescription": "View the national unemployment rate published by INE."
+  },
+  "ine": {
+    "bothSexes": "Both sexes",
+    "men": "Men",
+    "women": "Women",
+    "total": "National total",
+    "under25": "Under 25",
+    "over25": "25 and over",
+    "currentRate": "Current rate",
+    "sectorAgriculture": "Agriculture and fishing",
+    "sectorIndustry": "Manufacturing",
+    "sectorConstruction": "Construction",
+    "sectorTrade": "Trade",
+    "sectorHospitality": "Hospitality",
+    "sectorPublic": "Public administration",
+    "sectorEducation": "Education"
+  },
+  "period": {
+    "oneYear": "1 year",
+    "threeYears": "3 years",
+    "fiveYears": "5 years",
+    "complete": "Complete"
+  }
+}

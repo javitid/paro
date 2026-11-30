@@ -1,0 +1,80 @@
+{
+  "menu": {
+    "dashboard": "Dashboard",
+    "activity": "Tasa de actividad",
+    "reports": "Tasa de empleo",
+    "settings": "Tasa de paro"
+    ,
+    "gender": "Comparativa por sexo",
+    "age": "Comparativa por edad",
+    "employmentCount": "Ocupados",
+    "sectors": "Ocupados por sector"
+  },
+  "header": {
+    "search": "Buscar",
+    "notifications": "Notificaciones",
+    "adminMenu": "Abrir menú de administrador",
+    "admin": "Admin",
+    "account": "Mi cuenta",
+    "settings": "Configuración",
+    "language": "Idioma",
+    "spanish": "Español",
+    "english": "Inglés"
+  },
+  "dashboard": {
+    "summary": "RESUMEN GENERAL",
+    "title": "Dashboard",
+    "newAction": "Nueva acción",
+    "activeUsers": "Usuarios activos",
+    "monthlyIncome": "Ingresos mensuales",
+    "averageTime": "Tiempo promedio",
+    "completedTasks": "Tareas completadas",
+    "unemployment": "Tasa de paro",
+    "activityRate": "Tasa de actividad",
+    "employmentRate": "Tasa de empleo",
+    "womenUnemployment": "Paro mujeres",
+    "unemploymentEyebrow": "DATOS INE",
+    "unemploymentTitle": "Evolución trimestral de la tasa de paro",
+    "lastPeriod": "Último periodo",
+    "source": "Fuente",
+    "sourceName": "INE - Encuesta de Población Activa",
+    "loading": "Cargando datos del INE...",
+    "error": "No se pudieron cargar los datos del INE.",
+    "retry": "Reintentar"
+    ,
+    "under25Unemployment": "Paro menores de 25",
+    "comparisonEyebrow": "EVOLUCIÓN",
+    "comparisonTitle": "Actividad, empleo y paro",
+    "genderEyebrow": "SEXO",
+    "genderTitle": "Tasa de paro por sexo"
+  },
+  "placeholder": {
+    "eyebrow": "NUEVA SECCIÓN",
+    "soon": "Próximamente",
+    "activityDescription": "Consulta la tasa de actividad nacional publicada por el INE.",
+    "reportsDescription": "Consulta la tasa de empleo nacional publicada por el INE.",
+    "settingsDescription": "Consulta la tasa de paro nacional publicada por el INE."
+  },
+  "ine": {
+    "bothSexes": "Ambos sexos",
+    "men": "Hombres",
+    "women": "Mujeres",
+    "total": "Total nacional",
+    "under25": "Menores de 25 años",
+    "over25": "25 años y más",
+    "currentRate": "Tasa actual",
+    "sectorAgriculture": "Agricultura y pesca",
+    "sectorIndustry": "Industria manufacturera",
+    "sectorConstruction": "Construcción",
+    "sectorTrade": "Comercio",
+    "sectorHospitality": "Hostelería",
+    "sectorPublic": "Administración pública",
+    "sectorEducation": "Educación"
+  },
+  "period": {
+    "oneYear": "1 año",
+    "threeYears": "3 años",
+    "fiveYears": "5 años",
+    "complete": "Completo"
+  }
+}

@@ -1,0 +1,109 @@
+<div class="dashboard">
+  <section class="metrics" aria-label="Indicadores principales">
+    <a class="metric-link" routerLink="/settings">
+    <mat-card class="metric-card" appearance="outlined">
+      <div class="metric-icon purple" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm13 10v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+      <div><p>{{ i18n.translate('dashboard.unemployment') }}</p><strong>{{ kpiValues().unemployment !== null ? kpiValues().unemployment!.toFixed(2).replace('.', ',') + '%' : '—' }}</strong></div>
+    </mat-card>
+    </a>
+    <a class="metric-link" routerLink="/activity">
+    <mat-card class="metric-card" appearance="outlined">
+      <div class="metric-icon blue" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 3v18h18M7 16l4-4 3 3 5-7"/></svg></div>
+      <div><p>{{ i18n.translate('dashboard.activityRate') }}</p><strong>{{ kpiValues().activity !== null ? kpiValues().activity!.toFixed(2).replace('.', ',') + '%' : '—' }}</strong></div>
+    </mat-card>
+    </a>
+    <a class="metric-link" routerLink="/reports">
+    <mat-card class="metric-card" appearance="outlined">
+      <div class="metric-icon orange" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+      <div><p>{{ i18n.translate('dashboard.employmentRate') }}</p><strong>{{ kpiValues().employment !== null ? kpiValues().employment!.toFixed(2).replace('.', ',') + '%' : '—' }}</strong></div>
+    </mat-card>
+    </a>
+    <a class="metric-link" routerLink="/gender-comparison">
+    <mat-card class="metric-card" appearance="outlined">
+      <div class="metric-icon green" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></div>
+      <div><p>{{ i18n.translate('dashboard.womenUnemployment') }}</p><strong>{{ kpiValues().womenUnemployment !== null ? kpiValues().womenUnemployment!.toFixed(2).replace('.', ',') + '%' : '—' }}</strong></div>
+    </mat-card>
+    </a>
+    <a class="metric-link" routerLink="/gender-comparison">
+    <mat-card class="metric-card" appearance="outlined">
+      <div class="metric-icon blue" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-7 8a7 7 0 0 1 14 0"/></svg></div>
+      <div><p>{{ i18n.translate('ine.men') }}</p><strong>{{ kpiValues().menUnemployment !== null ? kpiValues().menUnemployment!.toFixed(2).replace('.', ',') + '%' : '—' }}</strong></div>
+    </mat-card>
+    </a>
+    <a class="metric-link" routerLink="/age-comparison">
+    <mat-card class="metric-card" appearance="outlined">
+      <div class="metric-icon orange" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21v-6m0 0a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm0-12V3"/></svg></div>
+      <div><p>{{ i18n.translate('dashboard.under25Unemployment') }}</p><strong>{{ kpiValues().under25Unemployment !== null ? kpiValues().under25Unemployment!.toFixed(2).replace('.', ',') + '%' : '—' }}</strong></div>
+    </mat-card>
+    </a>
+  </section>
+
+  <div class="period-selector" aria-label="Periodo temporal">
+    <button mat-stroked-button type="button" [class.selected]="periodLimit() === 4" (click)="setPeriod(4)">{{ i18n.translate('period.oneYear') }}</button>
+    <button mat-stroked-button type="button" [class.selected]="periodLimit() === 12" (click)="setPeriod(12)">{{ i18n.translate('period.threeYears') }}</button>
+    <button mat-stroked-button type="button" [class.selected]="periodLimit() === 20" (click)="setPeriod(20)">{{ i18n.translate('period.fiveYears') }}</button>
+    <button mat-stroked-button type="button" [class.selected]="periodLimit() === 40" (click)="setPeriod(40)">{{ i18n.translate('period.complete') }}</button>
+  </div>
+
+  <section class="dashboard-grid">
+    <mat-card class="panel compact-chart" appearance="outlined">
+      <div class="panel-heading">
+        <div>
+          <h2>{{ i18n.translate('dashboard.comparisonTitle') }}</h2>
+        </div>
+      </div>
+      <div class="compact-chart-area">
+        <canvas baseChart [type]="comparisonType" [data]="comparisonData" [options]="comparisonOptions"></canvas>
+      </div>
+    </mat-card>
+    <mat-card class="panel compact-chart" appearance="outlined">
+      <div class="panel-heading">
+        <div>
+          <h2>{{ i18n.translate('dashboard.genderTitle') }}</h2>
+        </div>
+      </div>
+      <div class="compact-chart-area">
+        <canvas baseChart [type]="sexType" [data]="sexData" [options]="sexOptions"></canvas>
+      </div>
+    </mat-card>
+    <mat-card class="panel chart-panel" appearance="outlined">
+      <div class="panel-heading">
+        <div>
+          <h2>{{ i18n.translate('dashboard.unemploymentTitle') }}</h2>
+        </div>
+        @if (latestValue() !== null) {
+          <div class="latest-value">
+            <span>{{ i18n.translate('dashboard.lastPeriod') }} · {{ latestLabel() }}</span>
+            <strong>{{ latestValue()!.toFixed(2).replace('.', ',') }}%</strong>
+          </div>
+        }
+      </div>
+      <div class="chart" [attr.aria-label]="i18n.translate('dashboard.unemploymentTitle')">
+        @if (loading()) {
+          <div class="chart-state">
+            <mat-spinner diameter="34"></mat-spinner>
+            <span>{{ i18n.translate('dashboard.loading') }}</span>
+          </div>
+        } @else if (error()) {
+          <div class="chart-state chart-error">
+            <span>{{ i18n.translate('dashboard.error') }}</span>
+            <button mat-stroked-button type="button" (click)="loadUnemployment()">
+              {{ i18n.translate('dashboard.retry') }}
+            </button>
+          </div>
+        } @else {
+          <canvas
+            baseChart
+            [type]="lineType"
+            [data]="lineData"
+            [options]="lineOptions"
+          ></canvas>
+        }
+      </div>
+      <div class="chart-source">
+        <span>{{ i18n.translate('dashboard.source') }}:</span>
+        <strong>{{ i18n.translate('dashboard.sourceName') }}</strong>
+      </div>
+    </mat-card>
+  </section>
+</div>
