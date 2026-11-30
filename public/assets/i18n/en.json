@@ -12,6 +12,10 @@
   },
   "header": {
     "refresh": "Refresh data",
+    "refreshConfirmTitle": "Refresh data",
+    "refreshConfirmMessage": "Do you want to refresh the data from INE?",
+    "refreshConfirm": "Refresh",
+    "cancel": "Cancel",
     "updatedAt": "Last updated",
     "refreshError": "Could not refresh from INE",
     "search": "Search",

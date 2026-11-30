@@ -99,7 +99,7 @@
           [disabled]="ine.refreshing()"
           [attr.aria-label]="i18n.translate('header.refresh')"
           [matTooltip]="refreshTooltip()"
-          (click)="ine.refresh()"
+          (click)="confirmRefresh()"
         >
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.6-4M4 5v4h4M4 13a8 8 0 0 0 14.6 4M20 19v-4h-4"/></svg>
         </button>

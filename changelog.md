@@ -47,3 +47,4 @@ Registro cronológico de cambios realizados en el proyecto Paro.
 - Activado hash routing para eliminar peticiones 404 en GitHub Pages.
 - Añadidas gráficas de ocupados absolutos por sexo y por sectores económicos.
 - Añadido despliegue automático con GitHub Actions y GitHub Pages.
+- El botón de actualizar datos del header abre un diálogo de confirmación antes de consultar el INE.

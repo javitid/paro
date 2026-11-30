@@ -12,6 +12,10 @@
   },
   "header": {
     "refresh": "Actualizar datos",
+    "refreshConfirmTitle": "Actualizar datos",
+    "refreshConfirmMessage": "¿Quieres actualizar los datos desde el INE?",
+    "refreshConfirm": "Actualizar",
+    "cancel": "Cancelar",
     "updatedAt": "Última actualización",
     "refreshError": "No se pudo actualizar desde el INE",
     "search": "Buscar",

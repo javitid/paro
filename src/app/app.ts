@@ -1,6 +1,8 @@
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { BreakpointObserver } from '@angular/cdk/layout';
 import { MatButtonModule } from '@angular/material/button';
+import { MatDialog } from '@angular/material/dialog';
+import { ConfirmRefreshDialog } from './core/ui/confirm-refresh-dialog';
 import { MatListModule } from '@angular/material/list';
 import { MatMenuModule } from '@angular/material/menu';
 import { MatSidenavModule } from '@angular/material/sidenav';
@@ -31,6 +33,7 @@ import { IneService } from './core/ine/ine.service';
 export class App {
   private readonly breakpointObserver = inject(BreakpointObserver);
   private readonly router = inject(Router);
+  private readonly dialog = inject(MatDialog);
   protected readonly i18n = inject(I18nService);
   protected readonly ine = inject(IneService);
   protected readonly mobileMenuOpen = signal(false);
@@ -48,6 +51,15 @@ export class App {
     this.router.events
       .pipe(filter((event): event is NavigationEnd => event instanceof NavigationEnd))
       .subscribe((event) => this.updatePageTitle(event.urlAfterRedirects));
+  }
+
+  protected confirmRefresh(): void {
+    this.dialog
+      .open(ConfirmRefreshDialog)
+      .afterClosed()
+      .subscribe((confirmed) => {
+        if (confirmed) this.ine.refresh();
+      });
   }
 
   protected refreshTooltip(): string {
