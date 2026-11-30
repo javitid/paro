@@ -3,6 +3,7 @@ import { BreakpointObserver } from '@angular/cdk/layout';
 import { MatButtonModule } from '@angular/material/button';
 import { MatDialog } from '@angular/material/dialog';
 import { ConfirmRefreshDialog } from './core/ui/confirm-refresh-dialog';
+import { MenuTooltip } from './core/ui/menu-tooltip';
 import { MatListModule } from '@angular/material/list';
 import { MatMenuModule } from '@angular/material/menu';
 import { MatSidenavModule } from '@angular/material/sidenav';
@@ -24,6 +25,7 @@ import { IneService } from './core/ine/ine.service';
     MatSidenavModule,
     MatToolbarModule,
     MatTooltipModule,
+    MenuTooltip,
   ],
   selector: 'app-root',
   styleUrl: './app.scss',

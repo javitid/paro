@@ -42,6 +42,7 @@
 - La página `contracts` compara contratos indefinidos/temporales y jornada completa/parcial, con las tasas de temporalidad y parcialidad.
 - `scripts/update-ine-data.mjs` descarga todos los códigos `EPA…` que aparecen en rutas, dashboard, contratos y provincias.
 - El sidebar puede contraerse y expandirse sin cambiar las rutas.
+- El shell ocupa toda la altura: sidebar y cabecera son fijos, el scroll vertical es solo del contenido de la página, y el menú lateral tiene su propio scroll. `MenuTooltip` muestra un tooltip solo si la etiqueta está truncada o el sidebar contraído.
 - Los indicadores locales pueden vivir como señales o datos derivados simples; no se usa un store global hasta que haya persistencia o dominio complejo.
 
 ## Capas

@@ -53,3 +53,5 @@ Registro cronológico de cambios realizados en el proyecto Paro.
 - Añadida la página de paro por provincia con mapa SVG interactivo y ranking enlazado, con selector de tasa de paro o número de parados.
 - Añadida la página de contratos y jornada (indefinidos/temporales, completa/parcial, tasas de temporalidad y parcialidad).
 - El script de actualización de datos incluye las nuevas series y `scripts/build-spain-map.mjs` genera el mapa de provincias.
+- Sidebar y cabecera estáticos: solo hace scroll vertical el contenido de cada página (y el menú lateral si tiene muchos elementos).
+- Las etiquetas truncadas con ellipsis en el menú lateral muestran el texto completo en un tooltip al pasar el cursor (directiva `MenuTooltip`).
