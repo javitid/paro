@@ -67,7 +67,7 @@ export class IneAnalysis {
   };
   protected readonly sectorHistoryType = 'line' as const;
 
-  protected readonly chartOptions: ChartOptions<'line' | 'bar'> = {
+  protected chartOptions: ChartOptions<'line' | 'bar'> = {
     responsive: true,
     maintainAspectRatio: false,
     interaction: { mode: 'nearest', intersect: true },
@@ -94,6 +94,44 @@ export class IneAnalysis {
     },
   };
 
+  private configureChartInteractions(): void {
+    if (this.chartType() === 'line') {
+      this.chartOptions = {
+        ...this.chartOptions,
+        interaction: { mode: 'index', intersect: false },
+        plugins: {
+          legend: { position: 'bottom' },
+          tooltip: {
+            filter: (item) => typeof item.raw === 'number',
+            callbacks: {
+              title: (items) => items[0]?.label ?? '',
+              label: (context) => this.unit === 'thousands'
+                ? `${context.dataset.label}: ${context.parsed.y?.toLocaleString('es-ES')} mil`
+                : `${context.dataset.label}: ${context.parsed.y?.toFixed(2)}%`,
+            },
+          },
+        },
+      };
+    } else {
+      this.chartOptions = {
+        ...this.chartOptions,
+        interaction: { mode: 'nearest', intersect: true },
+        plugins: {
+          legend: { position: 'bottom' },
+          tooltip: {
+            filter: (item) => typeof item.raw === 'number',
+            callbacks: {
+              title: (items) => items[0]?.label ?? '',
+              label: (context) => this.unit === 'thousands'
+                ? `${context.parsed.y?.toLocaleString('es-ES')} mil`
+                : `${context.parsed.y?.toFixed(2)}%`,
+            },
+          },
+        },
+      };
+    }
+  }
+
   constructor() {
     this.route.data.subscribe((data) => {
       this.titleKey.set((data['titleKey'] as string) ?? 'menu.dashboard');
@@ -101,6 +139,7 @@ export class IneAnalysis {
       const series = (data['series'] ?? []) as IneSeriesConfig[];
       this.activeSeries = series;
       this.chartType.set(data['chartType'] === 'bar' ? 'bar' : 'line');
+      this.configureChartInteractions();
       this.loadSeries(series, this.periodLimit());
     });
   }
