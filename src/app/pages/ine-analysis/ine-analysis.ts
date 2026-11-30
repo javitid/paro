@@ -70,11 +70,13 @@ export class IneAnalysis {
   protected readonly chartOptions: ChartOptions<'line' | 'bar'> = {
     responsive: true,
     maintainAspectRatio: false,
-    interaction: { mode: 'index', intersect: false },
+    interaction: { mode: 'nearest', intersect: true },
     plugins: {
       legend: { position: 'bottom' },
       tooltip: {
+        filter: (item) => typeof item.raw === 'number',
         callbacks: {
+          title: (items) => items[0]?.label ?? '',
           label: (context) => this.unit === 'thousands'
             ? `${context.dataset.label}: ${context.parsed.y?.toLocaleString('es-ES')} mil personas`
             : `${context.dataset.label}: ${context.parsed.y?.toFixed(2)}%`,
@@ -188,15 +190,13 @@ export class IneAnalysis {
     const labels = series.map((item) => this.i18n.translate(item.labelKey));
     this.chartData.set({
       labels,
-      datasets: series.map((item, index) => ({
-        label: this.i18n.translate(item.labelKey),
-        data: labels.map((_, labelIndex) =>
-          labelIndex === index ? latestValues[item.code] ?? 0 : null,
-        ),
-        backgroundColor: item.color,
+      datasets: [{
+        label: this.i18n.translate('ine.currentRate'),
+        data: series.map((item) => latestValues[item.code] ?? 0),
+        backgroundColor: series.map((item) => item.color),
         borderRadius: 6,
         borderSkipped: false,
-      })),
+      }],
     });
     this.latestValues.set(latestValues);
   }

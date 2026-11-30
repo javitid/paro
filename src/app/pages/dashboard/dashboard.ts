@@ -50,8 +50,16 @@ export class Dashboard {
   protected readonly sexOptions: ChartOptions<'bar'> = {
     responsive: true,
     maintainAspectRatio: false,
-    interaction: { mode: 'index', intersect: false },
-    plugins: { legend: { display: false } },
+    interaction: { mode: 'nearest', intersect: true },
+    plugins: {
+      legend: { display: false },
+      tooltip: {
+        callbacks: {
+          title: (items) => items[0]?.label ?? '',
+          label: (context) => `${context.parsed.y?.toFixed(2)}%`,
+        },
+      },
+    },
     scales: {
       x: { grid: { display: false } },
       y: { beginAtZero: true, ticks: { callback: (value) => `${value}%` } },
