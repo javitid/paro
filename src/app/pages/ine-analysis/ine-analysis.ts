@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, effect, inject, signal, untracked } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { MatCardModule } from '@angular/material/card';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
@@ -141,6 +141,12 @@ export class IneAnalysis {
       this.chartType.set(data['chartType'] === 'bar' ? 'bar' : 'line');
       this.configureChartInteractions();
       this.loadSeries(series, this.periodLimit());
+    });
+
+    effect(() => {
+      if (this.ine.version() > 0) {
+        untracked(() => this.loadSeries(this.activeSeries, this.periodLimit()));
+      }
     });
   }
 

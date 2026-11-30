@@ -6,6 +6,8 @@ on:
       - master
       - main
   workflow_dispatch:
+  schedule:
+    - cron: '0 6 * * *'
 
 permissions:
   contents: read
@@ -36,6 +38,10 @@ jobs:
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile --ignore-scripts
+
+      - name: Update INE data snapshot
+        run: node scripts/update-ine-data.mjs
+        continue-on-error: true
 
       - name: Build
         run: pnpm run build:github

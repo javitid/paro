@@ -91,6 +91,18 @@
         <button class="icon-button" type="button" [attr.aria-label]="i18n.translate('header.search')" (click)="toggleSearch()">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m16 16 4 4"/></svg>
         </button>
+        <button
+          class="icon-button"
+          type="button"
+          [class.refreshing]="ine.refreshing()"
+          [class.refresh-failed]="ine.refreshFailed()"
+          [disabled]="ine.refreshing()"
+          [attr.aria-label]="i18n.translate('header.refresh')"
+          [matTooltip]="refreshTooltip()"
+          (click)="ine.refresh()"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.6-4M4 5v4h4M4 13a8 8 0 0 0 14.6 4M20 19v-4h-4"/></svg>
+        </button>
         <button mat-button class="admin-menu" type="button" [matMenuTriggerFor]="adminMenu" [attr.aria-label]="i18n.translate('header.adminMenu')">
           <span class="admin-user">
             <span class="header-avatar">A</span>

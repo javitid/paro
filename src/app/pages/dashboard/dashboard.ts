@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, effect, inject, signal, untracked } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
@@ -116,6 +116,12 @@ export class Dashboard {
 
   constructor() {
     this.loadDashboard();
+
+    effect(() => {
+      if (this.ine.version() > 0) {
+        untracked(() => this.loadDashboard());
+      }
+    });
   }
 
   protected setPeriod(limit: number): void {

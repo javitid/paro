@@ -254,6 +254,12 @@
   stroke-linejoin: round;
 }
 
+.icon-button:disabled { cursor: progress; }
+.icon-button.refreshing svg { animation: refresh-spin 0.9s linear infinite; }
+.icon-button.refresh-failed { color: #dc5a5a; }
+
+@keyframes refresh-spin { to { transform: rotate(360deg); } }
+
 .notification { position: relative; }
 .notification::after {
   content: '';

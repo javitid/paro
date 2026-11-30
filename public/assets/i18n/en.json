@@ -11,6 +11,9 @@
     "sectors": "Employment by sector"
   },
   "header": {
+    "refresh": "Refresh data",
+    "updatedAt": "Last updated",
+    "refreshError": "Could not refresh from INE",
     "search": "Search",
     "notifications": "Notifications",
     "adminMenu": "Open administrator menu",

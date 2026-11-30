@@ -9,6 +9,7 @@ import { MatTooltipModule } from '@angular/material/tooltip';
 import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { filter } from 'rxjs';
 import { I18nService, AppLanguage } from './core/i18n/i18n.service';
+import { IneService } from './core/ine/ine.service';
 
 @Component({
   imports: [
@@ -31,6 +32,7 @@ export class App {
   private readonly breakpointObserver = inject(BreakpointObserver);
   private readonly router = inject(Router);
   protected readonly i18n = inject(I18nService);
+  protected readonly ine = inject(IneService);
   protected readonly mobileMenuOpen = signal(false);
   protected readonly isMobile = signal(false);
   protected readonly sidebarCollapsed = signal(false);
@@ -46,6 +48,15 @@ export class App {
     this.router.events
       .pipe(filter((event): event is NavigationEnd => event instanceof NavigationEnd))
       .subscribe((event) => this.updatePageTitle(event.urlAfterRedirects));
+  }
+
+  protected refreshTooltip(): string {
+    if (this.ine.refreshFailed()) return this.i18n.translate('header.refreshError');
+    const updatedAt = this.ine.updatedAt();
+    const label = this.i18n.translate('header.refresh');
+    return updatedAt
+      ? `${label} · ${this.i18n.translate('header.updatedAt')} ${updatedAt.toLocaleDateString(this.i18n.language())}`
+      : label;
   }
 
   private updatePageTitle(url: string): void {
