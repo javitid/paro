@@ -21,8 +21,6 @@ describe('app routes', () => {
       'age-comparison',
       'employment-count',
       'sectors',
-      'employment-count',
-      'sectors',
       'actividad',
       'reportes',
       'configuracion',

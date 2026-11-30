@@ -153,15 +153,18 @@ export class IneAnalysis {
       }
     });
 
+    const labels = series.map((item) => this.i18n.translate(item.labelKey));
     this.chartData = {
-      labels: series.map((item) => this.i18n.translate(item.labelKey)),
-      datasets: [{
-        label: this.i18n.translate('ine.currentRate'),
-        data: series.map((item) => latestValues[item.code] ?? 0),
-        backgroundColor: series.map((item) => item.color),
+      labels,
+      datasets: series.map((item, index) => ({
+        label: this.i18n.translate(item.labelKey),
+        data: labels.map((_, labelIndex) =>
+          labelIndex === index ? latestValues[item.code] ?? 0 : null,
+        ),
+        backgroundColor: item.color,
         borderRadius: 6,
         borderSkipped: false,
-      }],
+      })),
     };
     this.latestValues.set(latestValues);
   }

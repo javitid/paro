@@ -33,6 +33,8 @@ Registro cronológico de cambios realizados en el proyecto Paro.
 - Añadidas páginas INE para actividad, empleo, paro, comparativa por sexo y comparativa por edad.
 - Activado hash routing para evitar errores 404 de rutas directas en GitHub Pages.
 - Añadidas páginas de ocupados absolutos y ocupados por sector económico.
+- Añadido un favicon basado en barras estadísticas.
+- La leyenda de los gráficos de barras permite activar o ocultar cada categoría individualmente.
 - Eliminada la duplicación de títulos en las páginas de análisis INE.
 - Eliminados controles sin comportamiento y añadida búsqueda funcional en el header.
 - Los KPI del dashboard enlazan con sus páginas INE correspondientes.
