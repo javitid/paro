@@ -32,13 +32,40 @@ export class IneAnalysis {
   protected readonly titleKey = signal('menu.dashboard');
   protected unit: 'percent' | 'thousands' = 'percent';
   protected readonly periodLimit = signal(24);
+  protected readonly availablePeriods = signal(0);
   private activeSeries: IneSeriesConfig[] = [];
-  protected chartType: 'line' | 'bar' = 'line';
+  protected readonly chartType = signal<'line' | 'bar'>('line');
 
-  protected chartData: ChartData<'line' | 'bar'> = {
+  protected readonly chartData = signal<ChartData<'line' | 'bar'>>({
     labels: [],
     datasets: [],
+  });
+
+  protected readonly sectorHistoryData = signal<ChartData<'line'>>({
+    labels: [],
+    datasets: [],
+  });
+  protected readonly sectorHistoryOptions: ChartOptions<'line'> = {
+    responsive: true,
+    maintainAspectRatio: false,
+    interaction: { mode: 'index', intersect: false },
+    plugins: {
+      legend: { position: 'bottom' },
+      tooltip: {
+        callbacks: {
+          label: (context) => `${context.dataset.label}: ${context.parsed.y?.toLocaleString('es-ES')} mil`,
+        },
+      },
+    },
+    scales: {
+      x: { grid: { display: false }, ticks: { maxTicksLimit: 12 } },
+      y: {
+        beginAtZero: true,
+        ticks: { callback: (value) => `${value} mil` },
+      },
+    },
   };
+  protected readonly sectorHistoryType = 'line' as const;
 
   protected readonly chartOptions: ChartOptions<'line' | 'bar'> = {
     responsive: true,
@@ -71,7 +98,7 @@ export class IneAnalysis {
       this.unit = data['unit'] === 'thousands' ? 'thousands' : 'percent';
       const series = (data['series'] ?? []) as IneSeriesConfig[];
       this.activeSeries = series;
-      this.chartType = data['chartType'] === 'bar' ? 'bar' : 'line';
+      this.chartType.set(data['chartType'] === 'bar' ? 'bar' : 'line');
       this.loadSeries(series, this.periodLimit());
     });
   }
@@ -99,8 +126,11 @@ export class IneAnalysis {
       .pipe(finalize(() => this.loading.set(false)))
       .subscribe({
         next: (results) => {
-          if (this.chartType === 'bar') {
+          if (this.chartType() === 'bar') {
             this.buildBarChart(series, results);
+            if (this.titleKey() === 'menu.sectors') {
+              this.buildSectorHistory(series, results);
+            }
           } else {
             this.buildLineChart(series, results);
           }
@@ -114,9 +144,10 @@ export class IneAnalysis {
     results: Record<string, IneDataPoint[]>,
   ): void {
     const labels = results[series[0].code]?.map((point) => `${point.year} ${point.quarter}`) ?? [];
+    this.availablePeriods.set(labels.length);
     const latestValues: Record<string, number> = {};
 
-    this.chartData = {
+    this.chartData.set({
       labels,
       datasets: series.map((item) => {
         const points = results[item.code] ?? [];
@@ -136,7 +167,7 @@ export class IneAnalysis {
           fill: false,
         };
       }),
-    };
+    });
     this.latestValues.set(latestValues);
   }
 
@@ -145,6 +176,7 @@ export class IneAnalysis {
     results: Record<string, IneDataPoint[]>,
   ): void {
     const latestValues: Record<string, number> = {};
+    this.availablePeriods.set(results[series[0].code]?.length ?? 0);
     series.forEach((item) => {
       const latest = results[item.code]?.at(-1);
       if (latest) {
@@ -154,7 +186,7 @@ export class IneAnalysis {
     });
 
     const labels = series.map((item) => this.i18n.translate(item.labelKey));
-    this.chartData = {
+    this.chartData.set({
       labels,
       datasets: series.map((item, index) => ({
         label: this.i18n.translate(item.labelKey),
@@ -165,7 +197,32 @@ export class IneAnalysis {
         borderRadius: 6,
         borderSkipped: false,
       })),
-    };
+    });
     this.latestValues.set(latestValues);
+  }
+
+  private buildSectorHistory(
+    series: IneSeriesConfig[],
+    latestResults: Record<string, IneDataPoint[]>,
+  ): void {
+    const baseSeries = latestResults[series[0].code] ?? [];
+    const labels = baseSeries.map((point) => `${point.year} ${point.quarter}`);
+
+    this.sectorHistoryData.set({
+      labels,
+      datasets: series.map((item) => {
+        const points = latestResults[item.code] ?? [];
+        return {
+          label: this.i18n.translate(item.labelKey),
+          data: points.map((point) => point.value),
+          borderColor: item.color,
+          backgroundColor: `${item.color}18`,
+          pointRadius: 2,
+          pointHoverRadius: 5,
+          tension: 0.35,
+          fill: false,
+        };
+      }),
+    });
   }
 }

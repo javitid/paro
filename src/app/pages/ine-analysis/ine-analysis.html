@@ -8,12 +8,17 @@
       }
     </div>
 
-    @if (chartType === 'line') {
+    @if (availablePeriods() >= 4 && (chartType() === 'line' || titleKey() === 'menu.sectors')) {
       <div class="period-selector" aria-label="Periodo temporal">
         <button type="button" [class.selected]="periodLimit() === 4" (click)="setPeriod(4)">{{ i18n.translate('period.oneYear') }}</button>
         <button type="button" [class.selected]="periodLimit() === 12" (click)="setPeriod(12)">{{ i18n.translate('period.threeYears') }}</button>
         <button type="button" [class.selected]="periodLimit() === 20" (click)="setPeriod(20)">{{ i18n.translate('period.fiveYears') }}</button>
         <button type="button" [class.selected]="periodLimit() === 40" (click)="setPeriod(40)">{{ i18n.translate('period.complete') }}</button>
+      </div>
+    }
+    @if (availablePeriods() > 0 && availablePeriods() < 4) {
+      <div class="period-limited">
+        {{ i18n.translate('period.limited') }} · {{ availablePeriods() }} {{ i18n.translate('period.quarters') }}
       </div>
     }
 
@@ -28,12 +33,26 @@
       } @else {
         <canvas
           baseChart
-          [type]="chartType"
-          [data]="chartData"
+          [type]="chartType()"
+          [data]="chartData()"
           [options]="chartOptions"
         ></canvas>
       }
     </div>
+
+    @if (titleKey() === 'menu.sectors' && !loading() && !error()) {
+      <div class="evolution-heading">
+        <p>{{ i18n.translate('dashboard.evolutionTitle') }}</p>
+      </div>
+      <div class="evolution-chart">
+        <canvas
+          baseChart
+          [type]="sectorHistoryType"
+          [data]="sectorHistoryData()"
+          [options]="sectorHistoryOptions"
+        ></canvas>
+      </div>
+    }
 
     <div class="chart-source">
       <span>{{ i18n.translate('dashboard.source') }}:</span>

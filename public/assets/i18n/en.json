@@ -40,8 +40,8 @@
     "sourceName": "INE - Labour Force Survey",
     "loading": "Loading INE data...",
     "error": "INE data could not be loaded.",
-    "retry": "Retry"
-    ,
+    "retry": "Retry",
+    "evolutionTitle": "Evolution by sector",
     "under25Unemployment": "Under-25 unemployment",
     "comparisonEyebrow": "EVOLUTION",
     "comparisonTitle": "Activity, employment and unemployment",
@@ -75,6 +75,8 @@
     "oneYear": "1 year",
     "threeYears": "3 years",
     "fiveYears": "5 years",
-    "complete": "Complete"
+    "complete": "Complete",
+    "limited": "Available range",
+    "quarters": "quarters"
   }
 }

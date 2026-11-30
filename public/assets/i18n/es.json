@@ -40,8 +40,8 @@
     "sourceName": "INE - Encuesta de Población Activa",
     "loading": "Cargando datos del INE...",
     "error": "No se pudieron cargar los datos del INE.",
-    "retry": "Reintentar"
-    ,
+    "retry": "Reintentar",
+    "evolutionTitle": "Evolución por sector",
     "under25Unemployment": "Paro menores de 25",
     "comparisonEyebrow": "EVOLUCIÓN",
     "comparisonTitle": "Actividad, empleo y paro",
@@ -75,6 +75,8 @@
     "oneYear": "1 año",
     "threeYears": "3 años",
     "fiveYears": "5 años",
-    "complete": "Completo"
+    "complete": "Completo",
+    "limited": "Rango disponible",
+    "quarters": "trimestres"
   }
 }

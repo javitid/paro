@@ -35,6 +35,7 @@ Registro cronológico de cambios realizados en el proyecto Paro.
 - Añadidas páginas de ocupados absolutos y ocupados por sector económico.
 - Añadido un favicon basado en barras estadísticas.
 - La leyenda de los gráficos de barras permite activar o ocultar cada categoría individualmente.
+- Las series de ocupados absolutas muestran el rango real disponible: solo los trimestres publicados por el INE.
 - Eliminada la duplicación de títulos en las páginas de análisis INE.
 - Eliminados controles sin comportamiento y añadida búsqueda funcional en el header.
 - Los KPI del dashboard enlazan con sus páginas INE correspondientes.
