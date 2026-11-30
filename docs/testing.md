@@ -32,3 +32,4 @@ pnpm playwright:install
 - Los enlaces de KPI deben comprobarse mediante E2E.
 - La selección de provincia en el mapa y su ranking se comprueban mediante E2E.
 - La selección de comunidad autónoma en el mapa y su ranking se comprueban mediante E2E.
+- La página de localidades (SEPE) se prueba con tests unitarios (filtro, selección de provincia) y un escenario E2E.

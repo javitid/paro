@@ -41,3 +41,9 @@ Feature: Dashboard principal
     And selecciona la comunidad Andalucía en el mapa
     Then debe ver el detalle de Andalucía
     And debe ver el ranking de comunidades autónomas
+
+  Scenario: Consultar el paro por localidad
+    Given que el usuario abre el dashboard
+    When abre el menú de paro por localidad
+    And selecciona la provincia Granada en el desplegable
+    Then debe ver el listado de localidades de Granada

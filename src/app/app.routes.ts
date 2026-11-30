@@ -124,6 +124,11 @@ export const routes: Routes = [
     },
   },
   { path: 'provinces', component: Provinces, title: 'Paro por provincia', data: { level: 'provinces' } },
+  {
+    path: 'municipalities',
+    loadComponent: () => import('./pages/municipalities/municipalities').then((m) => m.Municipalities),
+    title: 'Paro por localidad',
+  },
   { path: 'regions', component: Provinces, title: 'Paro por comunidad', data: { level: 'regions' } },
   { path: 'contracts', component: Contracts, title: 'Contratos y jornada' },
   { path: 'actividad', redirectTo: 'activity', pathMatch: 'full' },

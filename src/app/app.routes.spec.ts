@@ -23,6 +23,7 @@ describe('app routes', () => {
       'sectors',
       'unemployed-count',
       'provinces',
+      'municipalities',
       'regions',
       'contracts',
       'actividad',

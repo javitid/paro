@@ -11,7 +11,8 @@
     "unemployedCount": "Parados",
     "provinces": "Paro por provincia",
     "contracts": "Contratos y jornada",
-    "regions": "Paro por comunidad"
+    "regions": "Paro por comunidad",
+    "municipalities": "Paro por localidad"
   },
   "header": {
     "refresh": "Actualizar datos",
@@ -127,5 +128,35 @@
     "rankingTitle": "Ranking de comunidades autónomas",
     "thousands": "mil",
     "points": "pp"
+  },
+  "municipalities": {
+    "refresh": "Actualizar datos del SEPE",
+    "refreshConfirmMessage": "¿Quieres cargar los últimos datos publicados del SEPE?",
+    "refreshError": "No se pudieron actualizar los datos del SEPE",
+    "title": "Paro registrado por localidad",
+    "hint": "Elige una provincia para ver sus municipios",
+    "province": "Provincia",
+    "selectProvince": "Selecciona una provincia para ver el paro registrado de sus localidades.",
+    "sourceName": "SEPE - Paro registrado por municipios",
+    "registered": "Parados registrados",
+    "kpi": {
+      "total": "Parados registrados",
+      "women": "Mujeres",
+      "under25": "Menores de 25 años",
+      "services": "Sector servicios"
+    },
+    "topTitle": "Municipios con más paro registrado",
+    "listTitle": "Todas las localidades",
+    "filter": "Buscar localidad",
+    "noResults": "Ninguna localidad coincide con la búsqueda.",
+    "selectHint": "Selecciona una localidad para ver el desglose por sexo, edad y sector.",
+    "men": "Hombres",
+    "women": "Mujeres",
+    "agriculture": "Agricultura",
+    "industry": "Industria",
+    "construction": "Construcción",
+    "services": "Servicios",
+    "noPreviousJob": "Sin empleo anterior",
+    "hiddenNote": "El SEPE oculta (<5) las cifras inferiores a 5 personas."
   }
 }

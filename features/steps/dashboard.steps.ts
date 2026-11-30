@@ -88,3 +88,16 @@ Then('debe ver el detalle de Andalucía', async ({ page }) => {
 Then('debe ver el ranking de comunidades autónomas', async ({ page }) => {
   await expect(page.getByRole('heading', { name: 'Ranking de comunidades autónomas' })).toBeVisible();
 });
+
+When('abre el menú de paro por localidad', async ({ page }) => {
+  await page.getByRole('link', { name: 'Paro por localidad', exact: true }).click();
+});
+
+When('selecciona la provincia Granada en el desplegable', async ({ page }) => {
+  await page.getByRole('combobox', { name: 'Provincia' }).click();
+  await page.getByRole('option', { name: 'Granada' }).click();
+});
+
+Then('debe ver el listado de localidades de Granada', async ({ page }) => {
+  await expect(page.getByRole('heading', { name: 'Todas las localidades' })).toBeVisible();
+});

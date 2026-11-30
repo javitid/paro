@@ -11,7 +11,8 @@
     "unemployedCount": "Unemployed",
     "provinces": "Unemployment by province",
     "contracts": "Contracts and working hours",
-    "regions": "Unemployment by region"
+    "regions": "Unemployment by region",
+    "municipalities": "Unemployment by town"
   },
   "header": {
     "refresh": "Refresh data",
@@ -127,5 +128,35 @@
     "rankingTitle": "Autonomous community ranking",
     "thousands": "k",
     "points": "pp"
+  },
+  "municipalities": {
+    "refresh": "Update SEPE data",
+    "refreshConfirmMessage": "Do you want to load the latest SEPE data?",
+    "refreshError": "Could not update the SEPE data",
+    "title": "Registered unemployment by town",
+    "hint": "Choose a province to see its municipalities",
+    "province": "Province",
+    "selectProvince": "Select a province to see the registered unemployment of its towns.",
+    "sourceName": "SEPE - Registered unemployment by municipality",
+    "registered": "Registered unemployed",
+    "kpi": {
+      "total": "Registered unemployed",
+      "women": "Women",
+      "under25": "Under 25",
+      "services": "Services sector"
+    },
+    "topTitle": "Municipalities with the most registered unemployment",
+    "listTitle": "All towns",
+    "filter": "Search town",
+    "noResults": "No town matches the search.",
+    "selectHint": "Select a town to see the breakdown by sex, age and sector.",
+    "men": "Men",
+    "women": "Women",
+    "agriculture": "Agriculture",
+    "industry": "Industry",
+    "construction": "Construction",
+    "services": "Services",
+    "noPreviousJob": "No previous job",
+    "hiddenNote": "The SEPE hides (<5) figures below 5 people."
   }
 }

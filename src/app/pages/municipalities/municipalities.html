@@ -1,0 +1,129 @@
+<div class="municipalities">
+  <mat-card class="panel" appearance="outlined">
+    <div class="panel-heading">
+      <div>
+        <h2>{{ i18n.translate('municipalities.title') }}</h2>
+        <p class="hint">{{ i18n.translate('municipalities.hint') }}</p>
+      </div>
+      <div class="heading-actions">
+        @if (period()) {
+          <span class="period">{{ i18n.translate('dashboard.lastPeriod') }} · {{ period() }}</span>
+        }
+        <button
+          mat-stroked-button
+          type="button"
+          class="refresh-sepe"
+          [disabled]="refreshing()"
+          (click)="confirmRefresh()"
+        >
+          {{ i18n.translate('municipalities.refresh') }}
+        </button>
+        @if (refreshFailed()) {
+          <span class="refresh-error" role="alert">{{ i18n.translate('municipalities.refreshError') }}</span>
+        }
+      </div>
+    </div>
+
+    <div class="province-picker">
+      <mat-form-field appearance="outline" subscriptSizing="dynamic">
+        <mat-label>{{ i18n.translate('municipalities.province') }}</mat-label>
+        <mat-select [value]="province()" (selectionChange)="selectProvince($event.value)">
+          @for (item of provinces; track item.code) {
+            <mat-option [value]="item.code">{{ item.name }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+    </div>
+
+    @if (kpis().length) {
+      <div class="kpis">
+        @for (kpi of kpis(); track kpi.key) {
+          <div class="kpi">
+            <span>{{ i18n.translate('municipalities.kpi.' + kpi.key) }}</span>
+            <strong>{{ kpi.value }}</strong>
+          </div>
+        }
+      </div>
+    }
+
+    <div class="source">
+      <span>{{ i18n.translate('dashboard.source') }}:</span>
+      <strong>{{ i18n.translate('municipalities.sourceName') }}</strong>
+    </div>
+  </mat-card>
+
+  @if (!province()) {
+    <mat-card class="panel" appearance="outlined">
+      <div class="state">{{ i18n.translate('municipalities.selectProvince') }}</div>
+    </mat-card>
+  } @else if (loading()) {
+    <mat-card class="panel" appearance="outlined">
+      <div class="state">
+        <mat-spinner diameter="34"></mat-spinner>
+        <span>{{ i18n.translate('dashboard.loading') }}</span>
+      </div>
+    </mat-card>
+  } @else if (error()) {
+    <mat-card class="panel" appearance="outlined">
+      <div class="state">{{ i18n.translate('dashboard.error') }}</div>
+    </mat-card>
+  } @else {
+    <mat-card class="panel" appearance="outlined">
+      <div class="panel-heading">
+        <h2>{{ i18n.translate('municipalities.topTitle') }}</h2>
+      </div>
+      <div class="chart">
+        <canvas baseChart [type]="chartType" [data]="chartData()" [options]="chartOptions"></canvas>
+      </div>
+    </mat-card>
+
+    <mat-card class="panel" appearance="outlined">
+      <div class="panel-heading">
+        <h2>{{ i18n.translate('municipalities.listTitle') }}</h2>
+        <mat-form-field appearance="outline" subscriptSizing="dynamic" class="filter">
+          <mat-label>{{ i18n.translate('municipalities.filter') }}</mat-label>
+          <input matInput type="search" [value]="filter()" (input)="updateFilter($event)" />
+        </mat-form-field>
+      </div>
+
+      <div class="list-layout">
+        <ol class="ranking">
+          @for (row of visibleRows(); track row.code) {
+            <li [class.selected]="selected() === row.code">
+              <button type="button" (click)="select(row.code)" [attr.aria-pressed]="selected() === row.code">
+                <span class="name">{{ row.name }}</span>
+                <span class="share">{{ share(row) }}</span>
+                <span class="value">{{ integer(row.total) }}</span>
+              </button>
+            </li>
+          } @empty {
+            <li class="empty">{{ i18n.translate('municipalities.noResults') }}</li>
+          }
+        </ol>
+
+        <aside class="detail" aria-live="polite">
+          @if (active(); as current) {
+            <h3>{{ current.name }}</h3>
+            <dl>
+              <div><dt>{{ i18n.translate('municipalities.kpi.total') }}</dt><dd>{{ integer(current.total) }}</dd></div>
+              <div><dt>{{ i18n.translate('municipalities.men') }} &lt;25</dt><dd>{{ integer(current.menUnder25) }}</dd></div>
+              <div><dt>{{ i18n.translate('municipalities.men') }} 25–44</dt><dd>{{ integer(current.men25to44) }}</dd></div>
+              <div><dt>{{ i18n.translate('municipalities.men') }} ≥45</dt><dd>{{ integer(current.menOver45) }}</dd></div>
+              <div><dt>{{ i18n.translate('municipalities.women') }} &lt;25</dt><dd>{{ integer(current.womenUnder25) }}</dd></div>
+              <div><dt>{{ i18n.translate('municipalities.women') }} 25–44</dt><dd>{{ integer(current.women25to44) }}</dd></div>
+              <div><dt>{{ i18n.translate('municipalities.women') }} ≥45</dt><dd>{{ integer(current.womenOver45) }}</dd></div>
+              <div><dt>{{ i18n.translate('municipalities.agriculture') }}</dt><dd>{{ integer(current.agriculture) }}</dd></div>
+              <div><dt>{{ i18n.translate('municipalities.industry') }}</dt><dd>{{ integer(current.industry) }}</dd></div>
+              <div><dt>{{ i18n.translate('municipalities.construction') }}</dt><dd>{{ integer(current.construction) }}</dd></div>
+              <div><dt>{{ i18n.translate('municipalities.services') }}</dt><dd>{{ integer(current.services) }}</dd></div>
+              <div><dt>{{ i18n.translate('municipalities.noPreviousJob') }}</dt><dd>{{ integer(current.noPreviousJob) }}</dd></div>
+            </dl>
+            <p class="note">{{ i18n.translate('municipalities.hiddenNote') }}</p>
+          } @else {
+            <p class="placeholder">{{ i18n.translate('municipalities.selectHint') }}</p>
+          }
+        </aside>
+      </div>
+    </mat-card>
+  }
+</div>
