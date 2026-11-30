@@ -51,7 +51,7 @@ La aplicación estará disponible en `http://127.0.0.1:4200/dashboard`.
 
 ## Despliegue
 
-Cada push a `master` o `main` ejecuta `.github/workflows/deploy-pages.yml` y publica `dist/paro/browser` en GitHub Pages.
+Cada push a `main` ejecuta `.github/workflows/deploy-pages.yml` y publica `dist/paro/browser` en GitHub Pages.
 
 El acceso administrativo está en el menú de usuario del header. La navegación principal se mantiene en el sidebar.
 
