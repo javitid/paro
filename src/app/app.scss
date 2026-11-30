@@ -216,10 +216,14 @@
 }
 
 .topbar-actions { display: flex; align-items: center; gap: 8px; }
-.topbar-actions { margin-left: auto; }
+.topbar-actions { margin-left: auto; flex: none; }
 
 .page-title {
   margin: 0 0 0 2px;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
   color: #172033;
   font-size: 20px;
   font-weight: 800;
@@ -338,7 +342,7 @@
   stroke-linejoin: round;
 }
 
-.menu-button { display: none; margin-right: auto; }
+.menu-button { display: none; flex: none; }
 .content { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 34px 38px 48px; }
 .sidebar-backdrop { display: none; }
 
