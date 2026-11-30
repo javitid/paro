@@ -55,3 +55,6 @@ Registro cronológico de cambios realizados en el proyecto Paro.
 - El script de actualización de datos incluye las nuevas series y `scripts/build-spain-map.mjs` genera el mapa de provincias.
 - Sidebar y cabecera estáticos: solo hace scroll vertical el contenido de cada página (y el menú lateral si tiene muchos elementos).
 - Las etiquetas truncadas con ellipsis en el menú lateral muestran el texto completo en un tooltip al pasar el cursor (directiva `MenuTooltip`).
+- Dashboard: KPI actualizados a 8 indicadores (nuevos: parados y tasa de temporalidad) con la variación anual de cada uno.
+- Añadida la página de paro por comunidad autónoma (`/regions`) con mapa interactivo y ranking; `build-spain-map.mjs` genera también el mapa de comunidades.
+- Los datos por localidad no se incluyen: la EPA del INE solo llega a nivel de provincia.

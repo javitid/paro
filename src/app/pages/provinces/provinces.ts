@@ -8,12 +8,14 @@ import {
   signal,
   untracked,
 } from '@angular/core';
+import { ActivatedRoute } from '@angular/router';
 import { MatCardModule } from '@angular/material/card';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { forkJoin } from 'rxjs';
 import { I18nService } from '../../core/i18n/i18n.service';
 import { IneDataPoint, IneService } from '../../core/ine/ine.service';
 import { PROVINCES } from '../../core/ine/provinces';
+import { REGIONS } from '../../core/ine/regions';
 
 export type ProvinceMetric = 'rate' | 'unemployed';
 
@@ -27,7 +29,7 @@ export interface ProvinceRow {
   unemployed: number | null;
 }
 
-interface MapProvince {
+interface MapArea {
   code: string;
   name: string;
   d: string;
@@ -36,10 +38,15 @@ interface MapProvince {
 interface MapData {
   width: number;
   height: number;
-  provinces: MapProvince[];
+  areas: MapArea[];
 }
 
-const MAP_URL = 'assets/maps/spain-provinces.json';
+export type GeoLevel = 'provinces' | 'regions';
+
+const LEVELS = {
+  provinces: { areas: PROVINCES, mapUrl: 'assets/maps/spain-provinces.json', history: 5 },
+  regions: { areas: REGIONS, mapUrl: 'assets/maps/spain-communities.json', history: 5 },
+};
 const SCALE_LOW = [239, 239, 255];
 const SCALE_HIGH = [60, 62, 170];
 const NO_DATA_COLOR = '#e6e9f0';
@@ -63,6 +70,9 @@ export class Provinces {
   private readonly http = inject(HttpClient);
   private readonly ine = inject(IneService);
   protected readonly i18n = inject(I18nService);
+  /** The same page renders provinces or autonomous communities depending on the route data. */
+  protected readonly level: GeoLevel = inject(ActivatedRoute).snapshot.data['level'] ?? 'provinces';
+  private readonly config = LEVELS[this.level];
 
   protected readonly loading = signal(true);
   protected readonly error = signal(false);
@@ -97,7 +107,7 @@ export class Provinces {
   });
 
   constructor() {
-    this.http.get<MapData>(MAP_URL).subscribe({
+    this.http.get<MapData>(this.config.mapUrl).subscribe({
       next: (map) => this.map.set(map),
       error: () => this.error.set(true),
     });
@@ -106,6 +116,14 @@ export class Provinces {
     effect(() => {
       if (this.ine.version() > 0) untracked(() => this.load());
     });
+  }
+
+  protected text(key: string): string {
+    return this.i18n.translate(`${this.level}.${key}`);
+  }
+
+  protected nameOf(code: string): string {
+    return this.config.areas.find((area) => area.code === code)?.name ?? code;
   }
 
   protected setMetric(metric: ProvinceMetric): void {
@@ -155,16 +173,16 @@ export class Provinces {
   private load(): void {
     this.loading.set(true);
     forkJoin(
-      PROVINCES.map((province) =>
+      this.config.areas.map((area) =>
         forkJoin({
-          rate: this.ine.getSerie(province.rateCode, 5),
-          unemployed: this.ine.getSerie(province.unemployedCode, 1),
+          rate: this.ine.getSerie(area.rateCode, this.config.history),
+          unemployed: this.ine.getSerie(area.unemployedCode, 1),
         }),
       ),
     ).subscribe({
       next: (results) => {
         this.rows.set(
-          PROVINCES.map((province, index) => this.toRow(province.code, province.name, results[index])),
+          this.config.areas.map((area, index) => this.toRow(area.code, area.name, results[index])),
         );
         const latest = results
           .map((result) => result.rate.at(-1))

@@ -78,6 +78,12 @@
           <span class="menu-label">{{ i18n.translate('menu.provinces') }}</span>
         </span>
       </a>
+      <a mat-list-item routerLink="/regions" routerLinkActive="active" [attr.aria-label]="i18n.translate('menu.regions')" [matTooltip]="i18n.translate('menu.regions')" [appMenuTooltip]="sidebarCollapsed() && !isMobile()" (click)="closeMobileMenu()">
+        <span class="menu-item-content">
+          <svg class="menu-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15M15 6v15"/></svg>
+          <span class="menu-label">{{ i18n.translate('menu.regions') }}</span>
+        </span>
+      </a>
       <a mat-list-item routerLink="/contracts" routerLinkActive="active" [attr.aria-label]="i18n.translate('menu.contracts')" [matTooltip]="i18n.translate('menu.contracts')" [appMenuTooltip]="sidebarCollapsed() && !isMobile()" (click)="closeMobileMenu()">
         <span class="menu-item-content">
           <svg class="menu-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h6"/></svg>

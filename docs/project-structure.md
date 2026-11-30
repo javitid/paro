@@ -8,10 +8,10 @@
 | `src/app/pages/` | páginas asociadas a rutas |
 | `src/app/pages/dashboard/` | dashboard y visualizaciones Chart.js |
 | `src/app/core/i18n/` | selección de idioma y carga de traducciones |
-| `src/app/core/ine/` | acceso a la API pública de datos Tempus del INE y catálogo de provincias (`provinces.ts`) |
-| `src/app/pages/provinces/` | mapa SVG interactivo y ranking de paro por provincia |
+| `src/app/core/ine/` | acceso a la API pública de datos Tempus del INE y catálogos de provincias (`provinces.ts`) y comunidades autónomas (`regions.ts`) |
+| `src/app/pages/provinces/` | mapa SVG interactivo y ranking de paro; sirve las rutas `/provinces` y `/regions` según `data.level` |
 | `src/app/pages/contracts/` | tipo de contrato y jornada |
-| `public/assets/maps/` | mapa de provincias simplificado, generado con `scripts/build-spain-map.mjs` |
+| `public/assets/maps/` | mapas de provincias y comunidades autónomas simplificados, generado con `scripts/build-spain-map.mjs` |
 | `src/app/pages/placeholder/` | plantilla temporal para páginas futuras |
 | `public/assets/i18n/` | traducciones separadas en español e inglés |
 | `features/gherkin/` | escenarios de aceptación Gherkin |
@@ -29,7 +29,7 @@
 - El español es el idioma predeterminado y se persiste en `localStorage`.
 - Las traducciones se sirven desde archivos JSON separados por idioma.
 - La gráfica principal consume la serie nacional EPA452434 de Tempus INE.
-- Los KPI consumen las series EPA438090, EPA442577, EPA453100 y EPA452730 de Tempus INE.
+- Los 8 KPI del dashboard (tasa de paro, parados, actividad, empleo, paro de mujeres y hombres, paro juvenil y temporalidad) consumen series EPA de Tempus INE y muestran la variación frente al mismo trimestre del año anterior (verde si mejora, rojo si empeora).
 - El dashboard añade comparativas temporales y tasas nacionales por sexo y edad.
 - Las páginas `activity`, `reports`, `settings`, `gender-comparison` y `age-comparison` usan el componente reutilizable `IneAnalysis`.
 - El dashboard incluye un gráfico de evolución comparada y un gráfico de paro por sexo.
@@ -38,6 +38,7 @@
 - Añadidas páginas de ocupados absolutos y distribución por sector económico.
 - Las rutas públicas usan hash routing y el workflow conserva el fallback SPA.
 - La página `unemployed-count` muestra los parados en valor absoluto (miles) por sexo con `IneAnalysis`.
+- La página `regions` reutiliza el componente de provincias con el mapa `spain-communities.json` y las series de la tabla 14506 (tasa) y 65332 (parados). El INE (EPA) no publica datos por municipio ni localidad, por eso no existe sección de localidades.
 - La página `provinces` pinta un mapa SVG (sin librerías) coloreado por tasa de paro o parados y un ranking enlazado con el mapa; las series provinciales solo guardan los últimos 5 trimestres.
 - La página `contracts` compara contratos indefinidos/temporales y jornada completa/parcial, con las tasas de temporalidad y parcialidad.
 - `scripts/update-ine-data.mjs` descarga todos los códigos `EPA…` que aparecen en rutas, dashboard, contratos y provincias.

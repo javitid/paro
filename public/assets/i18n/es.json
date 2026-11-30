@@ -10,7 +10,8 @@
     "sectors": "Ocupados por sector",
     "unemployedCount": "Parados",
     "provinces": "Paro por provincia",
-    "contracts": "Contratos y jornada"
+    "contracts": "Contratos y jornada",
+    "regions": "Paro por comunidad"
   },
   "header": {
     "refresh": "Actualizar datos",
@@ -54,7 +55,10 @@
     "comparisonEyebrow": "EVOLUCIÓN",
     "comparisonTitle": "Actividad, empleo y paro",
     "genderEyebrow": "SEXO",
-    "genderTitle": "Tasa de paro por sexo"
+    "genderTitle": "Tasa de paro por sexo",
+    "unemployed": "Parados",
+    "temporaryRate": "Tasa de temporalidad",
+    "yearChange": "Variación sobre el mismo trimestre del año anterior"
   },
   "placeholder": {
     "eyebrow": "NUEVA SECCIÓN",
@@ -110,5 +114,18 @@
     "temporaryRate": "Tasa de temporalidad",
     "partTimeRate": "Tasa de parcialidad",
     "thousands": "mil"
+  },
+  "regions": {
+    "mapTitle": "Mapa del paro por comunidad autónoma",
+    "mapHint": "Pasa el cursor o selecciona una comunidad para ver su detalle",
+    "metric": "Indicador",
+    "metricRate": "Tasa de paro",
+    "metricUnemployed": "Parados",
+    "yearChange": "Variación anual",
+    "position": "Posición",
+    "selectHint": "Selecciona una comunidad en el mapa o en el ranking.",
+    "rankingTitle": "Ranking de comunidades autónomas",
+    "thousands": "mil",
+    "points": "pp"
   }
 }

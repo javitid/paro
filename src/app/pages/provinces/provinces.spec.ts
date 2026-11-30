@@ -6,6 +6,8 @@ import { of } from 'rxjs';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { IneService } from '../../core/ine/ine.service';
 import { PROVINCES } from '../../core/ine/provinces';
+import { REGIONS } from '../../core/ine/regions';
+import { ActivatedRoute } from '@angular/router';
 import { Provinces, ProvinceRow, scaleColor } from './provinces';
 
 const point = (value: number) => ({ date: new Date(), quarter: 'T3', year: 2026, value });
@@ -41,6 +43,7 @@ describe('Provinces', () => {
       providers: [
         provideHttpClient(),
         provideHttpClientTesting(),
+        { provide: ActivatedRoute, useValue: { snapshot: { data: { level: 'provinces' } } } },
         {
           provide: IneService,
           useValue: {
@@ -53,7 +56,7 @@ describe('Provinces', () => {
     const fixture = TestBed.createComponent(Provinces);
     TestBed.inject(HttpTestingController)
       .expectOne('assets/maps/spain-provinces.json')
-      .flush({ width: 10, height: 10, provinces: [] });
+      .flush({ width: 10, height: 10, areas: [] });
     component = fixture.componentInstance as unknown as ProvincesInternals;
   });
 
@@ -79,5 +82,35 @@ describe('Provinces', () => {
 
     component.select(first);
     expect(component.active()).toBeNull();
+  });
+});
+
+describe('Provinces page in regions mode', () => {
+  it('loads the communities map and ranks the autonomous communities', () => {
+    TestBed.configureTestingModule({
+      providers: [
+        provideHttpClient(),
+        provideHttpClientTesting(),
+        { provide: ActivatedRoute, useValue: { snapshot: { data: { level: 'regions' } } } },
+        {
+          provide: IneService,
+          useValue: {
+            version: signal(0),
+            getSerie: (code: string) => {
+              const index = REGIONS.findIndex((region) => region.rateCode === code);
+              return of(index >= 0 ? [point(index + 1)] : []);
+            },
+          },
+        },
+      ],
+    });
+    const fixture = TestBed.createComponent(Provinces);
+    TestBed.inject(HttpTestingController)
+      .expectOne('assets/maps/spain-communities.json')
+      .flush({ width: 10, height: 10, areas: [] });
+    const component = fixture.componentInstance as unknown as ProvincesInternals;
+
+    expect(component.ranking()).toHaveLength(REGIONS.length);
+    expect(component.ranking()[0]).toMatchObject({ code: REGIONS.at(-1)?.code });
   });
 });

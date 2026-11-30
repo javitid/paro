@@ -1,41 +1,19 @@
 <div class="dashboard">
   <section class="metrics" aria-label="Indicadores principales">
-    <a class="metric-link" routerLink="/settings">
-    <mat-card class="metric-card" appearance="outlined">
-      <div class="metric-icon purple" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm13 10v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
-      <div><p>{{ i18n.translate('dashboard.unemployment') }}</p><strong>{{ kpiValues().unemployment !== null ? kpiValues().unemployment!.toFixed(2).replace('.', ',') + '%' : '—' }}</strong></div>
-    </mat-card>
-    </a>
-    <a class="metric-link" routerLink="/activity">
-    <mat-card class="metric-card" appearance="outlined">
-      <div class="metric-icon blue" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 3v18h18M7 16l4-4 3 3 5-7"/></svg></div>
-      <div><p>{{ i18n.translate('dashboard.activityRate') }}</p><strong>{{ kpiValues().activity !== null ? kpiValues().activity!.toFixed(2).replace('.', ',') + '%' : '—' }}</strong></div>
-    </mat-card>
-    </a>
-    <a class="metric-link" routerLink="/reports">
-    <mat-card class="metric-card" appearance="outlined">
-      <div class="metric-icon orange" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
-      <div><p>{{ i18n.translate('dashboard.employmentRate') }}</p><strong>{{ kpiValues().employment !== null ? kpiValues().employment!.toFixed(2).replace('.', ',') + '%' : '—' }}</strong></div>
-    </mat-card>
-    </a>
-    <a class="metric-link" routerLink="/gender-comparison">
-    <mat-card class="metric-card" appearance="outlined">
-      <div class="metric-icon green" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></div>
-      <div><p>{{ i18n.translate('dashboard.womenUnemployment') }}</p><strong>{{ kpiValues().womenUnemployment !== null ? kpiValues().womenUnemployment!.toFixed(2).replace('.', ',') + '%' : '—' }}</strong></div>
-    </mat-card>
-    </a>
-    <a class="metric-link" routerLink="/gender-comparison">
-    <mat-card class="metric-card" appearance="outlined">
-      <div class="metric-icon blue" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-7 8a7 7 0 0 1 14 0"/></svg></div>
-      <div><p>{{ i18n.translate('ine.men') }}</p><strong>{{ kpiValues().menUnemployment !== null ? kpiValues().menUnemployment!.toFixed(2).replace('.', ',') + '%' : '—' }}</strong></div>
-    </mat-card>
-    </a>
-    <a class="metric-link" routerLink="/age-comparison">
-    <mat-card class="metric-card" appearance="outlined">
-      <div class="metric-icon orange" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21v-6m0 0a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm0-12V3"/></svg></div>
-      <div><p>{{ i18n.translate('dashboard.under25Unemployment') }}</p><strong>{{ kpiValues().under25Unemployment !== null ? kpiValues().under25Unemployment!.toFixed(2).replace('.', ',') + '%' : '—' }}</strong></div>
-    </mat-card>
-    </a>
+    @for (kpi of kpis(); track kpi.key) {
+      <a class="metric-link" [routerLink]="kpi.link">
+        <mat-card class="metric-card" appearance="outlined">
+          <div class="metric-icon {{ kpi.tone }}" aria-hidden="true"><svg viewBox="0 0 24 24"><path [attr.d]="kpi.icon"/></svg></div>
+          <div>
+            <p>{{ i18n.translate(kpi.labelKey) }}</p>
+            <strong>{{ formatKpi(kpi) }}</strong>
+            @if (kpi.change !== null) {
+              <span class="trend" [class.positive]="isGood(kpi)" [class.negative]="!isGood(kpi) && kpi.change !== 0" [attr.title]="i18n.translate('dashboard.yearChange')">{{ formatChange(kpi) }}</span>
+            }
+          </div>
+        </mat-card>
+      </a>
+    }
   </section>
 
   <div class="period-selector" aria-label="Periodo temporal">

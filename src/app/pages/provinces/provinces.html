@@ -2,20 +2,20 @@
   <mat-card class="panel" appearance="outlined">
     <div class="panel-heading">
       <div>
-        <h2>{{ i18n.translate('provinces.mapTitle') }}</h2>
-        <p class="hint">{{ i18n.translate('provinces.mapHint') }}</p>
+        <h2>{{ text('mapTitle') }}</h2>
+        <p class="hint">{{ text('mapHint') }}</p>
       </div>
       @if (periodLabel()) {
         <span class="period">{{ i18n.translate('dashboard.lastPeriod') }} · {{ periodLabel() }}</span>
       }
     </div>
 
-    <div class="metric-selector" role="group" [attr.aria-label]="i18n.translate('provinces.metric')">
+    <div class="metric-selector" role="group" [attr.aria-label]="text('metric')">
       <button type="button" [class.selected]="metric() === 'rate'" (click)="setMetric('rate')">
-        {{ i18n.translate('provinces.metricRate') }}
+        {{ text('metricRate') }}
       </button>
       <button type="button" [class.selected]="metric() === 'unemployed'" (click)="setMetric('unemployed')">
-        {{ i18n.translate('provinces.metricUnemployed') }}
+        {{ text('metricUnemployed') }}
       </button>
     </div>
 
@@ -32,26 +32,26 @@
           class="map"
           [attr.viewBox]="'0 0 ' + map()!.width + ' ' + map()!.height"
           role="group"
-          [attr.aria-label]="i18n.translate('provinces.mapTitle')"
+          [attr.aria-label]="text('mapTitle')"
         >
-          @for (province of map()!.provinces; track province.code) {
+          @for (area of map()!.areas; track area.code) {
             <path
               class="province"
-              [class.selected]="selected() === province.code"
-              [attr.d]="province.d"
-              [attr.fill]="fill(province.code)"
-              [attr.data-code]="province.code"
+              [class.selected]="selected() === area.code"
+              [attr.d]="area.d"
+              [attr.fill]="fill(area.code)"
+              [attr.data-code]="area.code"
               tabindex="0"
               role="button"
-              [attr.aria-pressed]="selected() === province.code"
-              [attr.aria-label]="province.name"
-              (mouseenter)="hovered.set(province.code)"
+              [attr.aria-pressed]="selected() === area.code"
+              [attr.aria-label]="nameOf(area.code)"
+              (mouseenter)="hovered.set(area.code)"
               (mouseleave)="hovered.set(null)"
-              (focus)="hovered.set(province.code)"
+              (focus)="hovered.set(area.code)"
               (blur)="hovered.set(null)"
-              (click)="select(province.code)"
-              (keydown.enter)="select(province.code)"
-              (keydown.space)="select(province.code); $event.preventDefault()"
+              (click)="select(area.code)"
+              (keydown.enter)="select(area.code)"
+              (keydown.space)="select(area.code); $event.preventDefault()"
             ></path>
           }
         </svg>
@@ -61,24 +61,24 @@
             <h3>{{ current.row.name }}</h3>
             <dl>
               <div>
-                <dt>{{ i18n.translate('provinces.metricRate') }}</dt>
+                <dt>{{ text('metricRate') }}</dt>
                 <dd>{{ display(current.row, 'rate') }}</dd>
               </div>
               <div>
-                <dt>{{ i18n.translate('provinces.yearChange') }}</dt>
+                <dt>{{ text('yearChange') }}</dt>
                 <dd>{{ displayChange(current.row.rateChange) }}</dd>
               </div>
               <div>
-                <dt>{{ i18n.translate('provinces.metricUnemployed') }}</dt>
+                <dt>{{ text('metricUnemployed') }}</dt>
                 <dd>{{ display(current.row, 'unemployed') }}</dd>
               </div>
               <div>
-                <dt>{{ i18n.translate('provinces.position') }}</dt>
+                <dt>{{ text('position') }}</dt>
                 <dd>{{ current.rank }} / {{ ranking().length }}</dd>
               </div>
             </dl>
           } @else {
-            <p class="placeholder">{{ i18n.translate('provinces.selectHint') }}</p>
+            <p class="placeholder">{{ text('selectHint') }}</p>
           }
 
           <div class="legend">
@@ -100,7 +100,7 @@
 
   <mat-card class="panel" appearance="outlined">
     <div class="panel-heading">
-      <h2>{{ i18n.translate('provinces.rankingTitle') }}</h2>
+      <h2>{{ text('rankingTitle') }}</h2>
     </div>
     @if (!loading() && !error()) {
       <ol class="ranking">

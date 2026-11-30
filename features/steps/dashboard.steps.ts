@@ -72,3 +72,19 @@ Then('debe ver el ranking de provincias', async ({ page }) => {
   await expect(page.getByRole('heading', { name: 'Ranking de provincias' })).toBeVisible();
   await expect(page.getByRole('listitem').filter({ hasText: 'Granada' })).toBeVisible();
 });
+
+When('abre el menú de paro por comunidad', async ({ page }) => {
+  await page.getByRole('link', { name: 'Paro por comunidad', exact: true }).click();
+});
+
+When('selecciona la comunidad Andalucía en el mapa', async ({ page }) => {
+  await page.locator('path.province[aria-label="Andalucía"]').click();
+});
+
+Then('debe ver el detalle de Andalucía', async ({ page }) => {
+  await expect(page.getByRole('heading', { level: 3, name: 'Andalucía' })).toBeVisible();
+});
+
+Then('debe ver el ranking de comunidades autónomas', async ({ page }) => {
+  await expect(page.getByRole('heading', { name: 'Ranking de comunidades autónomas' })).toBeVisible();
+});

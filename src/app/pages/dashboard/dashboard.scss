@@ -19,7 +19,7 @@ h2 { margin-bottom: 0; font-size: 16px; letter-spacing: -0.01em; }
   cursor: pointer;
 }
 .primary-button span { font-size: 20px; line-height: 1; font-weight: 400; }
-.metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-bottom: 16px; }
+.metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-bottom: 16px; }
 .metric-link {
   color: inherit;
   text-decoration: none;
@@ -134,14 +134,12 @@ h2 { margin-bottom: 0; font-size: 16px; letter-spacing: -0.01em; }
 .progress-details p { margin: 0; color: #a0a6b3; font-size: 8px; }
 .progress-details strong { font-size: 12px; }
 @media (max-width: 1100px) {
-  .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .dashboard-grid { grid-template-columns: 1fr; }
 }
 @media (max-width: 600px) {
   .page-heading { align-items: flex-end; }
   .primary-button { width: 42px; padding: 0; justify-content: center; font-size: 0; }
   .primary-button span { display: block; }
-  .metrics { grid-template-columns: 1fr; }
   .metric-card { min-height: 96px; }
   .chart { height: 250px; }
 }

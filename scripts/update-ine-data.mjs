@@ -10,6 +10,7 @@ const sources = [
   { file: 'src/app/pages/dashboard/dashboard.ts', history: 200 },
   { file: 'src/app/pages/contracts/contracts.ts', history: 200 },
   { file: 'src/app/core/ine/provinces.ts', history: 5 },
+  { file: 'src/app/core/ine/regions.ts', history: 5 },
 ];
 
 const codes = new Map();

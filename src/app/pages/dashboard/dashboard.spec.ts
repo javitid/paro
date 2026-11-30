@@ -26,7 +26,7 @@ describe('Dashboard', () => {
     expect(fixture.componentInstance).toBeTruthy();
   });
 
-  it('starts with four empty KPI values and a loading chart', () => {
+  it('starts with empty KPI values and a loading chart', () => {
     const fixture = TestBed.createComponent(Dashboard);
     const component = fixture.componentInstance as unknown as {
       kpiValues: () => Record<string, number | null>;
@@ -34,6 +34,6 @@ describe('Dashboard', () => {
     };
 
     expect(component.loading()).toBe(true);
-    expect(Object.values(component.kpiValues())).toEqual([null, null, null, null, null, null]);
+    expect(Object.values(component.kpiValues())).toEqual(Array(8).fill(null));
   });
 });

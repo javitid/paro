@@ -88,6 +88,8 @@ export class App {
       this.pageTitleKey.set('menu.unemployedCount');
     } else if (url.startsWith('/provinces')) {
       this.pageTitleKey.set('menu.provinces');
+    } else if (url.startsWith('/regions')) {
+      this.pageTitleKey.set('menu.regions');
     } else if (url.startsWith('/contracts')) {
       this.pageTitleKey.set('menu.contracts');
     } else if (url.startsWith('/sectors')) {

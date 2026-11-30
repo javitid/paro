@@ -10,7 +10,8 @@
     "sectors": "Employment by sector",
     "unemployedCount": "Unemployed",
     "provinces": "Unemployment by province",
-    "contracts": "Contracts and working hours"
+    "contracts": "Contracts and working hours",
+    "regions": "Unemployment by region"
   },
   "header": {
     "refresh": "Refresh data",
@@ -54,7 +55,10 @@
     "comparisonEyebrow": "EVOLUTION",
     "comparisonTitle": "Activity, employment and unemployment",
     "genderEyebrow": "SEX",
-    "genderTitle": "Unemployment rate by sex"
+    "genderTitle": "Unemployment rate by sex",
+    "unemployed": "Unemployed",
+    "temporaryRate": "Temporary employment rate",
+    "yearChange": "Change versus the same quarter last year"
   },
   "placeholder": {
     "eyebrow": "NEW SECTION",
@@ -110,5 +114,18 @@
     "temporaryRate": "Temporary employment rate",
     "partTimeRate": "Part-time rate",
     "thousands": "k"
+  },
+  "regions": {
+    "mapTitle": "Unemployment map by autonomous community",
+    "mapHint": "Hover or select a community to see its details",
+    "metric": "Indicator",
+    "metricRate": "Unemployment rate",
+    "metricUnemployed": "Unemployed",
+    "yearChange": "Yearly change",
+    "position": "Position",
+    "selectHint": "Select a community on the map or in the ranking.",
+    "rankingTitle": "Autonomous community ranking",
+    "thousands": "k",
+    "points": "pp"
   }
 }
