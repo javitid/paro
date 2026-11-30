@@ -55,3 +55,20 @@ When('abre el menú de sectores', async ({ page }) => {
 Then('debe ver el título Ocupados por sector', async ({ page }) => {
   await expect(page.getByRole('heading', { level: 1, name: 'Ocupados por sector' })).toBeVisible();
 });
+
+When('abre el menú de paro por provincia', async ({ page }) => {
+  await page.getByRole('link', { name: 'Paro por provincia', exact: true }).click();
+});
+
+When('selecciona la provincia Granada en el mapa', async ({ page }) => {
+  await page.locator('path.province[aria-label="Granada"]').click();
+});
+
+Then('debe ver el detalle de Granada', async ({ page }) => {
+  await expect(page.getByRole('heading', { level: 3, name: 'Granada' })).toBeVisible();
+});
+
+Then('debe ver el ranking de provincias', async ({ page }) => {
+  await expect(page.getByRole('heading', { name: 'Ranking de provincias' })).toBeVisible();
+  await expect(page.getByRole('listitem').filter({ hasText: 'Granada' })).toBeVisible();
+});

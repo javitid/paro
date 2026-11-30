@@ -66,6 +66,24 @@
           <span class="menu-label">{{ i18n.translate('menu.sectors') }}</span>
         </span>
       </a>
+      <a mat-list-item routerLink="/unemployed-count" routerLinkActive="active" [attr.aria-label]="i18n.translate('menu.unemployedCount')" [matTooltip]="i18n.translate('menu.unemployedCount')" [matTooltipDisabled]="!sidebarCollapsed() || isMobile()" (click)="closeMobileMenu()">
+        <span class="menu-item-content">
+          <svg class="menu-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 21v-2a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v2M9 8h6"/></svg>
+          <span class="menu-label">{{ i18n.translate('menu.unemployedCount') }}</span>
+        </span>
+      </a>
+      <a mat-list-item routerLink="/provinces" routerLinkActive="active" [attr.aria-label]="i18n.translate('menu.provinces')" [matTooltip]="i18n.translate('menu.provinces')" [matTooltipDisabled]="!sidebarCollapsed() || isMobile()" (click)="closeMobileMenu()">
+        <span class="menu-item-content">
+          <svg class="menu-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.800 12 21 12 21Z"/><circle cx="12" cy="9.500" r="2.500"/></svg>
+          <span class="menu-label">{{ i18n.translate('menu.provinces') }}</span>
+        </span>
+      </a>
+      <a mat-list-item routerLink="/contracts" routerLinkActive="active" [attr.aria-label]="i18n.translate('menu.contracts')" [matTooltip]="i18n.translate('menu.contracts')" [matTooltipDisabled]="!sidebarCollapsed() || isMobile()" (click)="closeMobileMenu()">
+        <span class="menu-item-content">
+          <svg class="menu-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h6"/></svg>
+          <span class="menu-label">{{ i18n.translate('menu.contracts') }}</span>
+        </span>
+      </a>
     </mat-nav-list>
 
   </mat-sidenav>

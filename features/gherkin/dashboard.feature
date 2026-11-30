@@ -27,3 +27,10 @@ Feature: Dashboard principal
     Given que el usuario abre el dashboard
     When abre el menú de sectores
     Then debe ver el título Ocupados por sector
+
+  Scenario: Consultar el paro por provincia
+    Given que el usuario abre el dashboard
+    When abre el menú de paro por provincia
+    And selecciona la provincia Granada en el mapa
+    Then debe ver el detalle de Granada
+    And debe ver el ranking de provincias

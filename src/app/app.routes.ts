@@ -1,6 +1,8 @@
 import { Routes } from '@angular/router';
 import { Dashboard } from './pages/dashboard/dashboard';
+import { Contracts } from './pages/contracts/contracts';
 import { IneAnalysis } from './pages/ine-analysis/ine-analysis';
+import { Provinces } from './pages/provinces/provinces';
 
 export const routes: Routes = [
   { path: '', redirectTo: 'dashboard', pathMatch: 'full' },
@@ -106,6 +108,23 @@ export const routes: Routes = [
       ],
     },
   },
+  {
+    path: 'unemployed-count',
+    component: IneAnalysis,
+    title: 'Parados',
+    data: {
+      titleKey: 'menu.unemployedCount',
+      chartType: 'line',
+      unit: 'thousands',
+      series: [
+        { code: 'EPA387800', labelKey: 'ine.bothSexes', color: '#6668dc' },
+        { code: 'EPA387882', labelKey: 'ine.men', color: '#4d87d8' },
+        { code: 'EPA387962', labelKey: 'ine.women', color: '#dc9461' },
+      ],
+    },
+  },
+  { path: 'provinces', component: Provinces, title: 'Paro por provincia' },
+  { path: 'contracts', component: Contracts, title: 'Contratos y jornada' },
   { path: 'actividad', redirectTo: 'activity', pathMatch: 'full' },
   { path: 'reportes', redirectTo: 'reports', pathMatch: 'full' },
   { path: 'configuracion', redirectTo: 'settings', pathMatch: 'full' },

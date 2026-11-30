@@ -1,0 +1,125 @@
+<div class="provinces">
+  <mat-card class="panel" appearance="outlined">
+    <div class="panel-heading">
+      <div>
+        <h2>{{ i18n.translate('provinces.mapTitle') }}</h2>
+        <p class="hint">{{ i18n.translate('provinces.mapHint') }}</p>
+      </div>
+      @if (periodLabel()) {
+        <span class="period">{{ i18n.translate('dashboard.lastPeriod') }} · {{ periodLabel() }}</span>
+      }
+    </div>
+
+    <div class="metric-selector" role="group" [attr.aria-label]="i18n.translate('provinces.metric')">
+      <button type="button" [class.selected]="metric() === 'rate'" (click)="setMetric('rate')">
+        {{ i18n.translate('provinces.metricRate') }}
+      </button>
+      <button type="button" [class.selected]="metric() === 'unemployed'" (click)="setMetric('unemployed')">
+        {{ i18n.translate('provinces.metricUnemployed') }}
+      </button>
+    </div>
+
+    @if (loading() || (!map() && !error())) {
+      <div class="state">
+        <mat-spinner diameter="34"></mat-spinner>
+        <span>{{ i18n.translate('dashboard.loading') }}</span>
+      </div>
+    } @else if (error() || !map()) {
+      <div class="state">{{ i18n.translate('dashboard.error') }}</div>
+    } @else {
+      <div class="map-layout">
+        <svg
+          class="map"
+          [attr.viewBox]="'0 0 ' + map()!.width + ' ' + map()!.height"
+          role="group"
+          [attr.aria-label]="i18n.translate('provinces.mapTitle')"
+        >
+          @for (province of map()!.provinces; track province.code) {
+            <path
+              class="province"
+              [class.selected]="selected() === province.code"
+              [attr.d]="province.d"
+              [attr.fill]="fill(province.code)"
+              [attr.data-code]="province.code"
+              tabindex="0"
+              role="button"
+              [attr.aria-pressed]="selected() === province.code"
+              [attr.aria-label]="province.name"
+              (mouseenter)="hovered.set(province.code)"
+              (mouseleave)="hovered.set(null)"
+              (focus)="hovered.set(province.code)"
+              (blur)="hovered.set(null)"
+              (click)="select(province.code)"
+              (keydown.enter)="select(province.code)"
+              (keydown.space)="select(province.code); $event.preventDefault()"
+            ></path>
+          }
+        </svg>
+
+        <aside class="detail" aria-live="polite">
+          @if (active(); as current) {
+            <h3>{{ current.row.name }}</h3>
+            <dl>
+              <div>
+                <dt>{{ i18n.translate('provinces.metricRate') }}</dt>
+                <dd>{{ display(current.row, 'rate') }}</dd>
+              </div>
+              <div>
+                <dt>{{ i18n.translate('provinces.yearChange') }}</dt>
+                <dd>{{ displayChange(current.row.rateChange) }}</dd>
+              </div>
+              <div>
+                <dt>{{ i18n.translate('provinces.metricUnemployed') }}</dt>
+                <dd>{{ display(current.row, 'unemployed') }}</dd>
+              </div>
+              <div>
+                <dt>{{ i18n.translate('provinces.position') }}</dt>
+                <dd>{{ current.rank }} / {{ ranking().length }}</dd>
+              </div>
+            </dl>
+          } @else {
+            <p class="placeholder">{{ i18n.translate('provinces.selectHint') }}</p>
+          }
+
+          <div class="legend">
+            <div class="legend-bar"></div>
+            <div class="legend-labels">
+              <span>{{ legendValue(range().min) }}</span>
+              <span>{{ legendValue(range().max) }}</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    }
+
+    <div class="source">
+      <span>{{ i18n.translate('dashboard.source') }}:</span>
+      <strong>{{ i18n.translate('dashboard.sourceName') }}</strong>
+    </div>
+  </mat-card>
+
+  <mat-card class="panel" appearance="outlined">
+    <div class="panel-heading">
+      <h2>{{ i18n.translate('provinces.rankingTitle') }}</h2>
+    </div>
+    @if (!loading() && !error()) {
+      <ol class="ranking">
+        @for (row of ranking(); track row.code; let index = $index) {
+          <li
+            [class.selected]="selected() === row.code"
+            [class.hovered]="hovered() === row.code"
+            (mouseenter)="hovered.set(row.code)"
+            (mouseleave)="hovered.set(null)"
+          >
+            <button type="button" (click)="select(row.code)" [attr.aria-pressed]="selected() === row.code">
+              <span class="position">{{ index + 1 }}</span>
+              <span class="name">{{ row.name }}</span>
+              <span class="bar"><span [style.width.%]="barWidth(row)"></span></span>
+              <span class="value">{{ display(row) }}</span>
+            </button>
+          </li>
+        }
+      </ol>
+    }
+  </mat-card>
+</div>

@@ -4,18 +4,23 @@ import { fileURLToPath } from 'node:url';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const output = resolve(root, 'public/data/ine/series.json');
-const sources = ['src/app/app.routes.ts', 'src/app/pages/dashboard/dashboard.ts'];
-const HISTORY = 200;
+// Province series only need the latest quarters (value and year-over-year change).
+const sources = [
+  { file: 'src/app/app.routes.ts', history: 200 },
+  { file: 'src/app/pages/dashboard/dashboard.ts', history: 200 },
+  { file: 'src/app/pages/contracts/contracts.ts', history: 200 },
+  { file: 'src/app/core/ine/provinces.ts', history: 5 },
+];
 
-const codes = new Set();
-for (const file of sources) {
+const codes = new Map();
+for (const { file, history } of sources) {
   const text = await readFile(resolve(root, file), 'utf8');
-  for (const match of text.matchAll(/EPA\d+/g)) codes.add(match[0]);
+  for (const match of text.matchAll(/EPA\d+/g)) codes.set(match[0], Math.max(codes.get(match[0]) ?? 0, history));
 }
 
 const series = {};
-for (const code of [...codes].sort()) {
-  const url = `https://servicios.ine.es/wstempus/js/ES/DATOS_SERIE/${code}?nult=${HISTORY}`;
+for (const [code, history] of [...codes].sort(([a], [b]) => a.localeCompare(b))) {
+  const url = `https://servicios.ine.es/wstempus/js/ES/DATOS_SERIE/${code}?nult=${history}`;
   const response = await fetch(url);
   if (!response.ok) throw new Error(`INE ${code}: HTTP ${response.status}`);
   const serie = await response.json();

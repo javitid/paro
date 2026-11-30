@@ -8,7 +8,10 @@
 | `src/app/pages/` | páginas asociadas a rutas |
 | `src/app/pages/dashboard/` | dashboard y visualizaciones Chart.js |
 | `src/app/core/i18n/` | selección de idioma y carga de traducciones |
-| `src/app/core/ine/` | acceso a la API pública de datos Tempus del INE |
+| `src/app/core/ine/` | acceso a la API pública de datos Tempus del INE y catálogo de provincias (`provinces.ts`) |
+| `src/app/pages/provinces/` | mapa SVG interactivo y ranking de paro por provincia |
+| `src/app/pages/contracts/` | tipo de contrato y jornada |
+| `public/assets/maps/` | mapa de provincias simplificado, generado con `scripts/build-spain-map.mjs` |
 | `src/app/pages/placeholder/` | plantilla temporal para páginas futuras |
 | `public/assets/i18n/` | traducciones separadas en español e inglés |
 | `features/gherkin/` | escenarios de aceptación Gherkin |
@@ -34,6 +37,10 @@
 - La navegación usa hash routing para evitar 404 de rutas limpias en GitHub Pages.
 - Añadidas páginas de ocupados absolutos y distribución por sector económico.
 - Las rutas públicas usan hash routing y el workflow conserva el fallback SPA.
+- La página `unemployed-count` muestra los parados en valor absoluto (miles) por sexo con `IneAnalysis`.
+- La página `provinces` pinta un mapa SVG (sin librerías) coloreado por tasa de paro o parados y un ranking enlazado con el mapa; las series provinciales solo guardan los últimos 5 trimestres.
+- La página `contracts` compara contratos indefinidos/temporales y jornada completa/parcial, con las tasas de temporalidad y parcialidad.
+- `scripts/update-ine-data.mjs` descarga todos los códigos `EPA…` que aparecen en rutas, dashboard, contratos y provincias.
 - El sidebar puede contraerse y expandirse sin cambiar las rutas.
 - Los indicadores locales pueden vivir como señales o datos derivados simples; no se usa un store global hasta que haya persistencia o dominio complejo.
 

@@ -49,3 +49,7 @@ Registro cronológico de cambios realizados en el proyecto Paro.
 - Añadido despliegue automático con GitHub Actions y GitHub Pages.
 - El botón de actualizar datos del header abre un diálogo de confirmación antes de consultar el INE.
 - Eliminada la lupa de búsqueda del header, que no aportaba funcionalidad útil.
+- Añadida la página de parados en valor absoluto por sexo.
+- Añadida la página de paro por provincia con mapa SVG interactivo y ranking enlazado, con selector de tasa de paro o número de parados.
+- Añadida la página de contratos y jornada (indefinidos/temporales, completa/parcial, tasas de temporalidad y parcialidad).
+- El script de actualización de datos incluye las nuevas series y `scripts/build-spain-map.mjs` genera el mapa de provincias.

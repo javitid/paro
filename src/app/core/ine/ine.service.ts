@@ -1,6 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable, inject, signal } from '@angular/core';
 import { Observable, catchError, finalize, forkJoin, map, of, shareReplay, tap } from 'rxjs';
+import { PROVINCES } from './provinces';
 
 export interface IneDataPoint {
   date: Date;
@@ -30,6 +31,9 @@ interface IneSnapshot {
 const SNAPSHOT_URL = 'data/ine/series.json';
 const INE_URL = 'https://servicios.ine.es/wstempus/js/ES/DATOS_SERIE';
 const LIVE_HISTORY = 200;
+// Province series only feed the latest values, so they need far less history.
+const PROVINCE_HISTORY = 5;
+const PROVINCE_CODES = new Set(PROVINCES.flatMap((p) => [p.rateCode, p.unemployedCode]));
 
 @Injectable({ providedIn: 'root' })
 export class IneService {
@@ -73,7 +77,7 @@ export class IneService {
         forkJoin(
           codes.map((code) =>
             this.http
-              .get<IneSerie>(`${INE_URL}/${code}?nult=${LIVE_HISTORY}`)
+              .get<IneSerie>(`${INE_URL}/${code}?nult=${PROVINCE_CODES.has(code) ? PROVINCE_HISTORY : LIVE_HISTORY}`)
               .pipe(map((serie) => [code, serie.Data] as const)),
           ),
         )

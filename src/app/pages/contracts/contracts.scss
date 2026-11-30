@@ -1,0 +1,24 @@
+.contracts { max-width: 1320px; margin: 0 auto; display: grid; gap: 16px; }
+.kpis { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.kpi { display: flex; flex-direction: column; gap: 6px; padding: 18px 22px; border: 1px solid #edf0f5; border-radius: 12px; background: #fff; }
+.kpi-label { color: #969dab; font-size: 12px; }
+.kpi strong { font-size: 24px; letter-spacing: -0.03em; }
+.panel { border: 1px solid #edf0f5; border-radius: 12px; background: #fff; }
+.panel-heading {
+  min-height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 22px;
+  border-bottom: 1px solid #f0f2f6;
+}
+h2 { margin: 0; font-size: 16px; }
+.period { color: #a0a6b3; font-size: 10px; }
+.period-selector { display: flex; justify-content: flex-end; gap: 6px; padding: 12px 22px 0; }
+.period-selector button { height: 34px; padding: 0 12px; border: 1px solid #edf0f5; border-radius: 7px; background: #fff; color: #7d8494; font-size: 11px; cursor: pointer; }
+.period-selector button.selected { border-color: #6668dc; background: #efefff; color: #6668dc; }
+.chart-area { height: 350px; padding: 22px; }
+.chart-area canvas { width: 100% !important; height: 306px !important; }
+.chart-state { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; color: #969dab; }
+.chart-source { min-height: 48px; display: flex; align-items: center; gap: 6px; padding: 0 22px; border-top: 1px solid #f0f2f6; color: #a0a6b3; font-size: 10px; }
+.chart-source strong { color: #7d8494; }

@@ -3,12 +3,14 @@
     "dashboard": "Dashboard",
     "activity": "Activity rate",
     "reports": "Employment rate",
-    "settings": "Unemployment rate"
-    ,
+    "settings": "Unemployment rate",
     "gender": "Gender comparison",
     "age": "Age comparison",
     "employmentCount": "Employed",
-    "sectors": "Employment by sector"
+    "sectors": "Employment by sector",
+    "unemployedCount": "Unemployed",
+    "provinces": "Unemployment by province",
+    "contracts": "Contracts and working hours"
   },
   "header": {
     "refresh": "Refresh data",
@@ -84,5 +86,29 @@
     "complete": "Complete",
     "limited": "Available range",
     "quarters": "quarters"
+  },
+  "provinces": {
+    "mapTitle": "Unemployment map by province",
+    "mapHint": "Hover or select a province to see its details",
+    "metric": "Indicator",
+    "metricRate": "Unemployment rate",
+    "metricUnemployed": "Unemployed",
+    "yearChange": "Yearly change",
+    "position": "Rank",
+    "selectHint": "Select a province on the map or in the ranking.",
+    "rankingTitle": "Province ranking",
+    "thousands": "k",
+    "points": "pp"
+  },
+  "contracts": {
+    "contractTitle": "Employees by contract type",
+    "workdayTitle": "Employed by working hours",
+    "indefinite": "Permanent contract",
+    "temporary": "Temporary contract",
+    "fullTime": "Full-time",
+    "partTime": "Part-time",
+    "temporaryRate": "Temporary employment rate",
+    "partTimeRate": "Part-time rate",
+    "thousands": "k"
   }
 }

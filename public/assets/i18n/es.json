@@ -3,12 +3,14 @@
     "dashboard": "Dashboard",
     "activity": "Tasa de actividad",
     "reports": "Tasa de empleo",
-    "settings": "Tasa de paro"
-    ,
+    "settings": "Tasa de paro",
     "gender": "Comparativa por sexo",
     "age": "Comparativa por edad",
     "employmentCount": "Ocupados",
-    "sectors": "Ocupados por sector"
+    "sectors": "Ocupados por sector",
+    "unemployedCount": "Parados",
+    "provinces": "Paro por provincia",
+    "contracts": "Contratos y jornada"
   },
   "header": {
     "refresh": "Actualizar datos",
@@ -84,5 +86,29 @@
     "complete": "Completo",
     "limited": "Rango disponible",
     "quarters": "trimestres"
+  },
+  "provinces": {
+    "mapTitle": "Mapa del paro por provincia",
+    "mapHint": "Pasa el cursor o selecciona una provincia para ver su detalle",
+    "metric": "Indicador",
+    "metricRate": "Tasa de paro",
+    "metricUnemployed": "Parados",
+    "yearChange": "Variación anual",
+    "position": "Posición",
+    "selectHint": "Selecciona una provincia en el mapa o en el ranking.",
+    "rankingTitle": "Ranking de provincias",
+    "thousands": "mil",
+    "points": "pp"
+  },
+  "contracts": {
+    "contractTitle": "Asalariados por tipo de contrato",
+    "workdayTitle": "Ocupados por tipo de jornada",
+    "indefinite": "Contrato indefinido",
+    "temporary": "Contrato temporal",
+    "fullTime": "Jornada completa",
+    "partTime": "Jornada parcial",
+    "temporaryRate": "Tasa de temporalidad",
+    "partTimeRate": "Tasa de parcialidad",
+    "thousands": "mil"
   }
 }

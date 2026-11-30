@@ -82,6 +82,12 @@ export class App {
       this.pageTitleKey.set('menu.age');
     } else if (url.startsWith('/employment-count')) {
       this.pageTitleKey.set('menu.employmentCount');
+    } else if (url.startsWith('/unemployed-count')) {
+      this.pageTitleKey.set('menu.unemployedCount');
+    } else if (url.startsWith('/provinces')) {
+      this.pageTitleKey.set('menu.provinces');
+    } else if (url.startsWith('/contracts')) {
+      this.pageTitleKey.set('menu.contracts');
     } else if (url.startsWith('/sectors')) {
       this.pageTitleKey.set('menu.sectors');
     } else {

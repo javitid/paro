@@ -30,3 +30,4 @@ pnpm playwright:install
 - Ejecuta lint, build, unitarias y E2E antes de release.
 - La navegación al dashboard y el cambio de idioma deben mantenerse cubiertos por roles y textos visibles en Playwright.
 - Los enlaces de KPI deben comprobarse mediante E2E.
+- La selección de provincia en el mapa y su ranking se comprueban mediante E2E.

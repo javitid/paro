@@ -1,0 +1,62 @@
+<div class="contracts">
+  @if (!loading() && !error()) {
+    <div class="kpis">
+      @for (kpi of kpis(); track kpi.labelKey) {
+        <mat-card class="kpi" appearance="outlined">
+          <span class="kpi-label">{{ i18n.translate(kpi.labelKey) }}</span>
+          <strong [style.color]="kpi.color">{{ kpi.value }}</strong>
+        </mat-card>
+      }
+    </div>
+  }
+
+  <mat-card class="panel" appearance="outlined">
+    <div class="panel-heading">
+      <h2>{{ i18n.translate('contracts.contractTitle') }}</h2>
+      @if (latestLabel()) {
+        <span class="period">{{ i18n.translate('dashboard.lastPeriod') }} · {{ latestLabel() }}</span>
+      }
+    </div>
+    <div class="period-selector" role="group" aria-label="Periodo temporal">
+      @for (limit of periods; track limit) {
+        <button type="button" [class.selected]="periodLimit() === limit" (click)="setPeriod(limit)">
+          {{ i18n.translate(periodLabelKey(limit)) }}
+        </button>
+      }
+    </div>
+    <div class="chart-area">
+      @if (loading()) {
+        <div class="chart-state">
+          <mat-spinner diameter="34"></mat-spinner>
+          <span>{{ i18n.translate('dashboard.loading') }}</span>
+        </div>
+      } @else if (error()) {
+        <div class="chart-state">{{ i18n.translate('dashboard.error') }}</div>
+      } @else {
+        <canvas baseChart type="line" [data]="contractData()" [options]="chartOptions"></canvas>
+      }
+    </div>
+  </mat-card>
+
+  <mat-card class="panel" appearance="outlined">
+    <div class="panel-heading">
+      <h2>{{ i18n.translate('contracts.workdayTitle') }}</h2>
+    </div>
+    <div class="chart-area">
+      @if (loading()) {
+        <div class="chart-state">
+          <mat-spinner diameter="34"></mat-spinner>
+          <span>{{ i18n.translate('dashboard.loading') }}</span>
+        </div>
+      } @else if (error()) {
+        <div class="chart-state">{{ i18n.translate('dashboard.error') }}</div>
+      } @else {
+        <canvas baseChart type="line" [data]="workdayData()" [options]="chartOptions"></canvas>
+      }
+    </div>
+    <div class="chart-source">
+      <span>{{ i18n.translate('dashboard.source') }}:</span>
+      <strong>{{ i18n.translate('dashboard.sourceName') }}</strong>
+    </div>
+  </mat-card>
+</div>

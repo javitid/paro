@@ -65,6 +65,21 @@ describe('IneService', () => {
     expect(result).toEqual([expect.objectContaining({ quarter: 'T4', value: 9.5 })]);
   });
 
+  it('requests only the latest quarters for province series on refresh', () => {
+    const service = TestBed.inject(IneService);
+    const http = TestBed.inject(HttpTestingController);
+    service.getSerie('EPA458939').subscribe();
+    http.expectOne('data/ine/series.json').flush({
+      updatedAt: snapshot.updatedAt,
+      series: { EPA458939: [{ Fecha: 1782856800000, Anyo: 2026, FK_Periodo: 21, Valor: 7.32 }] },
+    });
+
+    service.refresh();
+    http
+      .expectOne('https://servicios.ine.es/wstempus/js/ES/DATOS_SERIE/EPA458939?nult=5')
+      .flush({ COD: 'EPA458939', Nombre: 'Tasa de paro', Data: [] });
+  });
+
   it('keeps the snapshot and flags the failure when the INE is down', () => {
     const service = TestBed.inject(IneService);
     const http = TestBed.inject(HttpTestingController);
