@@ -21,7 +21,6 @@ globalThis.fetch = async () =>
           settings: 'Tasa de paro',
         },
         header: {
-          search: 'Buscar',
           notifications: 'Notificaciones',
           adminMenu: 'Abrir menú de administrador',
           admin: 'Admin',

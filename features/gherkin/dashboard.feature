@@ -18,12 +18,6 @@ Feature: Dashboard principal
     And pasa el cursor sobre Dashboard
     Then debe mostrarse el tooltip Dashboard
 
-  Scenario: Buscar contenido desde el header
-    Given que el usuario abre el dashboard
-    When pulsa el botón de buscar
-    And busca "Tasa de paro"
-    Then el buscador debe contener "Tasa de paro"
-
   Scenario: Navegar desde un KPI
     Given que el usuario abre el dashboard
     When pulsa el KPI Tasa de paro

@@ -40,8 +40,6 @@ export class App {
   protected readonly isMobile = signal(false);
   protected readonly sidebarCollapsed = signal(false);
   protected readonly pageTitleKey = signal('menu.dashboard');
-  protected readonly searchOpen = signal(false);
-  protected readonly searchQuery = signal('');
 
   constructor() {
     this.breakpointObserver
@@ -105,26 +103,5 @@ export class App {
 
   protected setLanguage(language: AppLanguage): void {
     void this.i18n.setLanguage(language);
-  }
-
-  protected toggleSearch(): void {
-    this.searchOpen.update((open) => !open);
-  }
-
-  protected updateSearch(event: Event): void {
-    this.searchQuery.set((event.target as HTMLInputElement).value);
-  }
-
-  protected searchContent(): void {
-    const query = this.searchQuery().trim().toLocaleLowerCase();
-    if (!query) return;
-
-    const elements = Array.from(
-      document.querySelectorAll<HTMLElement>('.content h1, .content h2, .content p, .content strong, .content span'),
-    );
-    const match = elements.find((element) =>
-      element.textContent?.toLocaleLowerCase().includes(query),
-    );
-    match?.scrollIntoView({ behavior: 'smooth', block: 'center' });
   }
 }

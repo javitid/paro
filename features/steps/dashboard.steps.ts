@@ -40,19 +40,6 @@ Then('debe mostrarse el tooltip Dashboard', async ({ page }) => {
   await expect(page.locator('.mat-mdc-tooltip')).toHaveText('Dashboard');
 });
 
-When('pulsa el botón de buscar', async ({ page }) => {
-  await page.getByRole('button', { name: 'Buscar' }).click();
-});
-
-When('busca {string}', async ({ page }, query: string) => {
-  await page.getByRole('searchbox', { name: 'Buscar' }).fill(query);
-  await page.getByRole('searchbox', { name: 'Buscar' }).press('Enter');
-});
-
-Then('el buscador debe contener {string}', async ({ page }, query: string) => {
-  await expect(page.getByRole('searchbox', { name: 'Buscar' })).toHaveValue(query);
-});
-
 When('pulsa el KPI Tasa de paro', async ({ page }) => {
   await page.getByRole('link', { name: /Tasa de paro/ }).first().click();
 });

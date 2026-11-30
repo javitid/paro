@@ -77,20 +77,6 @@
       </button>
       <h1 class="page-title">{{ i18n.translate(pageTitleKey()) }}</h1>
       <div class="topbar-actions">
-        @if (searchOpen()) {
-          <input
-            class="header-search"
-            type="search"
-            [value]="searchQuery()"
-            [attr.aria-label]="i18n.translate('header.search')"
-            [placeholder]="i18n.translate('header.search')"
-            (input)="updateSearch($event)"
-            (keydown.enter)="searchContent()"
-          />
-        }
-        <button class="icon-button" type="button" [attr.aria-label]="i18n.translate('header.search')" (click)="toggleSearch()">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m16 16 4 4"/></svg>
-        </button>
         <button
           class="icon-button"
           type="button"

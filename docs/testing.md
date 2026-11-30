@@ -29,4 +29,4 @@ pnpm playwright:install
 - Mantén separada la salida generada por Playwright-BDD de las pruebas unitarias.
 - Ejecuta lint, build, unitarias y E2E antes de release.
 - La navegación al dashboard y el cambio de idioma deben mantenerse cubiertos por roles y textos visibles en Playwright.
-- La búsqueda del header y los enlaces de KPI deben comprobarse mediante E2E.
+- Los enlaces de KPI deben comprobarse mediante E2E.

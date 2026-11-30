@@ -48,3 +48,4 @@ Registro cronológico de cambios realizados en el proyecto Paro.
 - Añadidas gráficas de ocupados absolutos por sexo y por sectores económicos.
 - Añadido despliegue automático con GitHub Actions y GitHub Pages.
 - El botón de actualizar datos del header abre un diálogo de confirmación antes de consultar el INE.
+- Eliminada la lupa de búsqueda del header, que no aportaba funcionalidad útil.
